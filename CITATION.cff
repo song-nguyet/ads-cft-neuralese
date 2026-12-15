@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use AdS-CFT-Neuralese in your research, please cite this work."
+title: "AdS-CFT-Neuralese: Hyperbolic Poincare Bulk Geometry, Ryu-Takayanagi Entanglement Entropy, and Exact MERA Holographic Compression for Continuous Latent AI"
+version: 1.0.0
+date-released: 2026-12-15
+license: MIT
+url: "https://github.com/song-nguyet/ads-cft-neuralese"
+repository-code: "https://github.com/song-nguyet/ads-cft-neuralese"
+authors:
+  - alias: "song-nguyet"
+    name: "Song Nguyet Research Collective"
+keywords:
+  - ads-cft
+  - ryu-takayanagi
+  - mera
+  - hyperbolic-geometry
+  - entanglement-entropy
+  - neuralese

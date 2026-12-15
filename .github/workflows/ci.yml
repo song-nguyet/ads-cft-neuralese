@@ -1,0 +1,17 @@
+name: AdS-CFT-Neuralese CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-rust-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Zero-Dependency AdS/CFT & MERA Unit Tests
+        run: cargo test --release
+      - name: Verify Deterministic Telemetry CLI
+        run: cargo run --release -p adscft-cli -- verify-all ./artifacts

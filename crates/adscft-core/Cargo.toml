@@ -1,0 +1,8 @@
+[package]
+name = "adscft-core"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Zero-dependency AdS/CFT Holographic Duality, Poincare Hyperbolic Geodesics, Ryu-Takayanagi Entanglement Entropy & MERA Tensor Networks for Post-Language AI"
+
+[dependencies]
