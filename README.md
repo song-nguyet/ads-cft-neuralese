@@ -19,6 +19,7 @@
 
 > **Part IX of the Post-Language Scientific AI Nonagon (Cửu Đỉnh `@song-nguyet`):**
 > Embeds token agents on the $\mathrm{CFT}_2$ conformal boundary of a negatively curved $\mathrm{AdS}_3$ Poincaré disk bulk via **Ryu–Takayanagi Minimal Geodesic Entanglement Entropy** and an exact **Givens + Haar Isometric MERA Tensor Network** in zero-external-dependency Rust + LLVM `wasm32` SIMD128.
+> **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is a **formal-model studio** (layer IX) on synthetic systems — not empirical physics or neuralese evidence.
 
 ## Giải Thích Bằng Tiếng Việt
 **ADS-CFT-NEURALESE (`v1.0.0`)** là Flagship số 9 hoàn tất **Cửu Đỉnh Khoa Học AI Hậu-Ngôn-Ngữ `@song-nguyet`**, đưa **Đối Ngẫu Toàn Ảnh AdS₃/CFT₂, Công thức Diện tích Cực tiểu Ryu–Takayanagi** và **Mạng Tensor Tái Chuẩn Hóa MERA** vào biểu diễn phân cấp của AI: chứng minh bất biến đẳng cự $PSU(1,1)$ (`< 1e-13`), khớp chính xác định luật logarit Calabrese–Cardy, chứng minh **Tính Dưới Cộng Tính Mạnh (Strong Subadditivity)** cho mọi liên minh agent và nén mạng biên `64 -> 4` nút gốc (`16×`) với sai số tái tạo `< 1e-13`.
