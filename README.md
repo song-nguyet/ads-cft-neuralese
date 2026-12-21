@@ -1,5 +1,7 @@
 # ADS-CFT-NEURALESE — Hyperbolic Poincaré Bulk, Ryu–Takayanagi Entanglement Entropy & MERA Holography
 
+> **Zenodo DOI:** [`10.5281/zenodo.25467782`](https://doi.org/10.5281/zenodo.25467782) (record version `1.0.0`; archived from the archive-only patch release `v1.0.1`).
+
 <p align="center">
   <a href="https://github.com/song-nguyet/ads-cft-neuralese/actions"><img src="https://img.shields.io/github/actions/workflow/status/song-nguyet/ads-cft-neuralese/ci.yml?branch=main&label=AdS%2FCFT%20Holography%20Rust%20CI" alt="CI Status" /></a>
   <a href="https://song-nguyet.github.io/ads-cft-neuralese/"><img src="https://img.shields.io/badge/Live%20AdS%2FCFT%20Studio-LLVM%20WASM%20SIMD128-38bdf8" alt="Live Studio" /></a>
