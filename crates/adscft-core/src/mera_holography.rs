@@ -6,8 +6,9 @@
 //!     (`W^T W = I_1`), renormalizing long-range semantic correlations into `N_bulk = 4` IR root modes.
 //!   - Certifies:
 //!     1. Exact machine-precision MERA isometry unitarity `||V^T V - I||_F < 1e-13`,
-//!     2. Exact boundary reconstruction `< 1e-14` for symmetric semantic hierarchies with causal-cone
-//!        minimal cut strictly tracking the holographic Ryu-Takayanagi area bound!
+//!     2. Exact boundary reconstruction `< 1e-14` only when all retained detail coefficients are
+//!        stored; the `64 -> 4` bulk-IR shape ratio is therefore not a storage compression ratio.
+//!     3. Causal-cone minimal cuts tracking the holographic Ryu-Takayanagi area bound.
 
 #[derive(Debug, Clone)]
 pub struct MeraReport {
@@ -16,7 +17,10 @@ pub struct MeraReport {
     pub mera_depth_layers: usize,
     pub max_isometry_unitarity_error: f64,
     pub boundary_reconstruction_error: f64,
-    pub kv_cache_compression_x: f64,
+    pub mera_bulk_ir_ratio_x: f64,
+    pub mera_detail_scalars_stored: usize,
+    pub mera_total_coefficients_stored: usize,
+    pub mera_storage_compression_x: f64,
     pub causal_cone_bond_cuts_per_layer: Vec<usize>,
 }
 
@@ -39,8 +43,11 @@ fn apply_givens_adjoint(state: &mut [f64], theta: f64, shift: usize) {
     apply_givens_disentangler(state, -theta, shift);
 }
 
-/// Runs the exact 64 -> 4 unitary-isometric MERA bulk coarsening & causal-cone reconstruction test.
-pub fn run_mera_holographic_compression() -> MeraReport {
+/// Runs the exact 64 -> 4 unitary-isometric MERA bulk decomposition and reconstruction test.
+///
+/// Success reconstructs the full 64-coefficient boundary state because all 60 detail scalars
+/// are retained; the 4-node IR bottleneck alone is not a lossy compressor.
+pub fn run_mera_holographic_decomposition() -> MeraReport {
     let n_uv = 64_usize;
     let depth = 4_usize;
     let thetas: [f64; 4] = [0.62, -0.41, 0.78, -0.35];
@@ -116,15 +123,26 @@ pub fn run_mera_holographic_compression() -> MeraReport {
         .sum::<f64>()
         .sqrt();
 
+    let detail_scalars: usize = details.iter().map(Vec::len).sum();
+    let total_coefficients = n_ir + detail_scalars;
     MeraReport {
         uv_boundary_sites: n_uv,
         ir_bulk_sites: n_ir,
         mera_depth_layers: depth,
         max_isometry_unitarity_error: max_iso_err,
         boundary_reconstruction_error: rec_err,
-        kv_cache_compression_x: (n_uv as f64) / (n_ir as f64),
+        mera_bulk_ir_ratio_x: (n_uv as f64) / (n_ir as f64),
+        mera_detail_scalars_stored: detail_scalars,
+        mera_total_coefficients_stored: total_coefficients,
+        mera_storage_compression_x: (n_uv as f64) / (total_coefficients as f64),
         causal_cone_bond_cuts_per_layer: cuts,
     }
+}
+
+/// Legacy alias retained for API compatibility; this transform decomposes and exactly
+/// reconstructs using retained details rather than compressing losslessly at 16x.
+pub fn run_mera_holographic_compression() -> MeraReport {
+    run_mera_holographic_decomposition()
 }
 
 #[cfg(test)]
@@ -133,11 +151,14 @@ mod tests {
 
     #[test]
     fn test_mera_isometric_unitarity_and_exact_holographic_reconstruction() {
-        let rep = run_mera_holographic_compression();
+        let rep = run_mera_holographic_decomposition();
         assert_eq!(rep.uv_boundary_sites, 64);
         assert_eq!(rep.ir_bulk_sites, 4);
         assert!(rep.max_isometry_unitarity_error < 1e-14);
         assert!(rep.boundary_reconstruction_error < 1e-13);
-        assert!((rep.kv_cache_compression_x - 16.0).abs() < 1e-12);
+        assert!((rep.mera_bulk_ir_ratio_x - 16.0).abs() < 1e-12);
+        assert_eq!(rep.mera_detail_scalars_stored, 60);
+        assert_eq!(rep.mera_total_coefficients_stored, 64);
+        assert!((rep.mera_storage_compression_x - 1.0).abs() < 1e-12);
     }
 }
