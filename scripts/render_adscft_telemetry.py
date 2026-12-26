@@ -26,7 +26,7 @@ d.text(
 )
 d.text(
     (28, 50),
-    f"Zero-Dependency Rust Core ({DATA['runtime_ms']} ms) • PSU(1,1) Isometry Invariance • Calabrese-Cardy CFT • Strong Subadditivity • 16x MERA Bulk Compression",
+    f"Zero-Dependency Rust Core ({DATA['runtime_ms']} ms) • PSU(1,1) Isometry Invariance • Calabrese-Cardy CFT • Strong Subadditivity • MERA 4-Node IR + 60 Detail Scalars",
     fill=(143, 165, 212),
     font=f_mono,
 )
@@ -54,15 +54,15 @@ for k, (a1, a2, col) in enumerate([(0.2, 1.3, (52, 211, 153)), (1.6, 2.9, (251, 
 d.text((48, 494), f"• PSU(1,1) Conformal Isometry Err: {rt['psu11_isometry_max_error']:.2e} | RT vs CFT Err: {rt['rt_geodesic_vs_cft_max_error']:.2e}", fill=(220, 232, 255), font=f_mono)
 d.text((48, 520), f"• Strong Subadditivity S(AB)+S(BC) - S(ABC)-S(B) = +{rt['strong_subadditivity_margin']:.4f} >= 0 ✓", fill=(52, 211, 153), font=f_mono)
 
-# Panel 2: MERA Tensor Network & Area-Law Holographic Compression
+# Panel 2: MERA Tensor Network & Reversible Holographic Reconstruction
 d.rounded_rectangle([674, 86, 1332, 552], radius=14, fill=(11, 18, 35), outline=(37, 54, 94), width=2)
 d.text((694, 102), "2. Exact MERA Isometric Tree (64 UV Boundary -> 4 IR Bulk Nodes)", fill=(167, 139, 250), font=f_sub)
 
 cards = [
-    ("Calabrese-Cardy CFT Log Law", f"S_RT(A) = (c/3) ln((2/ε) sin(θ/2)), Area Ratio {rt['area_law_compression_ratio_x']:.1f}x", (56, 189, 248)),
+    ("Calabrese-Cardy CFT Log Law", f"S_RT(A) = (c/3) ln((2/ε) sin(θ/2)), Central Charge c = {rt['central_charge_c']:.1f}", (56, 189, 248)),
     ("MERA Givens + Haar Isometry", f"Max ||V^T V - I||_F Drift: {mr['max_isometry_unitarity_error']:.2e}", (52, 211, 153)),
     ("Holographic Boundary Reconstruction", f"64-Site UV State Exact Recovery Err: {mr['boundary_reconstruction_error']:.2e}", (167, 139, 250)),
-    ("Holographic Memory Compression", f"{mr['uv_boundary_sites']} UV Sites -> {mr['ir_bulk_sites']} Bulk Root Modes ({mr['kv_cache_compression_x']:.1f}x KV Gain!)", (251, 191, 36)),
+    ("MERA Storage Scope", f"{mr['uv_boundary_sites']} UV -> {mr['ir_bulk_sites']} IR ({mr['mera_bulk_ir_ratio_x']:.1f}x shape) + {mr['mera_detail_scalars_stored']} detail = {mr['mera_total_coefficients_stored']} coeffs ({mr['mera_storage_compression_x']:.1f}x storage)", (251, 191, 36)),
 ]
 for idx, (lbl, val, col) in enumerate(cards):
     by = 152 + idx * 92
