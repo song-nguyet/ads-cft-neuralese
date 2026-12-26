@@ -16,10 +16,10 @@
 <p align="center">
   <a href="https://song-nguyet.github.io/ads-cft-neuralese/"><b>🚀 Launch Live WASM SIMD128 AdS/CFT &amp; MERA Studio</b></a> •
   <a href="https://github.com/song-nguyet/ads-cft-neuralese/releases/download/v1.0.0/AdS_CFT_Neuralese_Paper_v1.0.pdf"><b>📄 Download Compiled Paper PDF</b></a> •
-  <a href="https://song-nguyet.github.io/"><b>🌐 @song-nguyet Nonagon 3D Observatory</b></a>
+  <a href="https://song-nguyet.github.io/"><b>🌐 @song-nguyet Unified 3D Observatory</b></a>
 </p>
 
-> **Part IX of the Post-Language Scientific AI Nonagon (Cửu Đỉnh `@song-nguyet`):**
+> **Part IX of the Post-Language Scientific AI ecosystem (originally released as the Nonagon; Cửu Đỉnh `@song-nguyet`; current ecosystem: 13 repositories — see the hub):**
 > Embeds token agents on the $\mathrm{CFT}_2$ conformal boundary of a negatively curved $\mathrm{AdS}_3$ Poincaré disk bulk via **Ryu–Takayanagi Minimal Geodesic Entanglement Entropy** and an exact **Givens + Haar Isometric MERA Tensor Network** in zero-external-dependency Rust + LLVM `wasm32` SIMD128.
 > **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is a **formal-model studio** (layer IX) on synthetic systems — not empirical physics or neuralese evidence.
 
