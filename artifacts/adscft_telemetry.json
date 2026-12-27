@@ -1,6 +1,6 @@
 {
   "engine": "ADS-CFT-NEURALESE v1.0.0 Zero-Dependency Rust Hyperbolic Bulk & MERA Holographic Core",
-  "runtime_ms": 1.04,
+  "runtime_ms": 0.83,
   "ads3_cft2_ryu_takayanagi": {
     "central_charge_c": 6.00,
     "uv_cutoff_eps": 0.000100,
@@ -11,8 +11,7 @@
     "s_abc": 19.189975,
     "s_b": 17.199735,
     "strong_subadditivity_margin": 0.610783,
-    "strong_subadditivity_satisfied": true,
-    "area_law_compression_ratio_x": 223.38
+    "strong_subadditivity_satisfied": true
   },
   "mera_tensor_network": {
     "uv_boundary_sites": 64,
@@ -20,6 +19,9 @@
     "mera_depth_layers": 4,
     "max_isometry_unitarity_error": 0.0000000000000002,
     "boundary_reconstruction_error": 0.0000000000000008,
-    "kv_cache_compression_x": 16.00
+    "mera_bulk_ir_ratio_x": 16.00,
+    "mera_detail_scalars_stored": 60,
+    "mera_total_coefficients_stored": 64,
+    "mera_storage_compression_x": 1.00
   }
 }

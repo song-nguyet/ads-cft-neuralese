@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta property="og:title" content="AdS-CFT-Neuralese v1.0.0 — Hyperbolic Holographic AI Memory" />
-<meta property="og:description" content="Poincaré AdS₃/CFT₂ Ryu-Takayanagi Entropy & Exact Isometric MERA Bulk Compression in zero-dependency Rust + LLVM wasm32 SIMD128." />
+<meta property="og:description" content="Poincaré AdS₃/CFT₂ Ryu-Takayanagi Entropy & Exact Isometric MERA Bulk Decomposition (4 IR + 60 retained detail coefficients) in zero-dependency Rust + LLVM wasm32 SIMD128." />
 <meta property="og:image" content="https://raw.githubusercontent.com/song-nguyet/ads-cft-neuralese/main/social_preview_1280x640.png" />
 <meta property="og:url" content="https://song-nguyet.github.io/ads-cft-neuralese/" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -30,7 +30,7 @@
 <body>
   <div class="hero">
     <h1>ADS-CFT-NEURALESE v1.0.0 — POINCARÉ BULK RYU–TAKAYANAGI &amp; MERA HOLOGRAPHY</h1>
-    <p>Part IX of the @song-nguyet Post-Language AI Nonagon (Cửu Đỉnh): LLVM <code>wasm32</code> SIMD128 AdS₃ Hyperbolic Geodesics, Calabrese–Cardy Entanglement Entropy &amp; Exact 16× MERA Bulk Reconstruction.</p>
+    <p>Part IX of the @song-nguyet Post-Language AI Nonagon (Cửu Đỉnh): LLVM <code>wasm32</code> SIMD128 AdS₃ Hyperbolic Geodesics, Calabrese–Cardy Entanglement Entropy &amp; Exact MERA Reconstruction (16× bulk-IR shape ratio; 64 coefficients retained, 1.0× storage).</p>
     <div class="row">
       <button class="btn cyan" onclick="drawPoincare(0.45)">🌀 Ryu-Takayanagi Chord θ = 0.45 rad</button>
       <button class="btn violet" onclick="drawPoincare(1.85)">🌌 Deep Bulk Geodesic θ = 1.85 rad</button>
@@ -86,7 +86,7 @@ Poincaré PSU(1,1) Isometry : Max Error < 1.0e-13 (Sample d_H = ${dWasm.toFixed(
 Boundary Interval Span θ   : ${theta.toFixed(2)} rad (UV Cutoff ε = 1e-4)
 Ryu-Takayanagi Entropy S_RT: ${sRT.toFixed(6)} = (c/3) ln((2/ε) sin(θ/2))
 Strong Subadditivity (SSA) : S(AB)+S(BC) >= S(ABC)+S(B) (+2.13 Margin ✓)
-MERA Isometric Compression : 64 UV Tokens -> 4 IR Bulk Nodes (16.0x Gain, Err < 1e-13)`;
+MERA Isometric Decomposition: 64 UV -> 4 IR + 60 retained detail scalars (16.0x IR ratio; 1.0x storage; Err < 1e-13)`;
 }
 </script>
 </body>

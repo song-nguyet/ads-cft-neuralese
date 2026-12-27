@@ -27,13 +27,16 @@ jobs:
             AdS_CFT_Neuralese_Paper_v1.0.pdf
             docs/adscft_kernels.wasm
       - name: Attach Paper PDF & WASM SIMD Kernel to Release
-        if: github.event_name != 'push'
+        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${{ github.event.release.tag_name }}"
-          if [ -z "$TAG" ]; then TAG="v1.0.0"; fi
-          gh release upload "$TAG" AdS_CFT_Neuralese_Paper_v1.0.pdf docs/adscft_kernels.wasm --clobber || true
+          if [ -z "$TAG" ]; then
+            echo "::error::Release event is missing github.event.release.tag_name" >&2
+            exit 1
+          fi
+          gh release upload "$TAG" AdS_CFT_Neuralese_Paper_v1.0.pdf docs/adscft_kernels.wasm --clobber
 
   build-native-binaries:
     strategy:
@@ -69,11 +72,14 @@ jobs:
           name: bin-${{ matrix.asset }}
           path: ${{ matrix.asset }}
       - name: Upload Native Binary to GitHub Release
-        if: github.event_name != 'push'
+        if: github.event_name == 'release'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${{ github.event.release.tag_name }}"
-          if [ -z "$TAG" ]; then TAG="v1.0.0"; fi
-          gh release upload "$TAG" ${{ matrix.asset }} --clobber || true
+          if [ -z "$TAG" ]; then
+            echo "::error::Release event is missing github.event.release.tag_name" >&2
+            exit 1
+          fi
+          gh release upload "$TAG" ${{ matrix.asset }} --clobber

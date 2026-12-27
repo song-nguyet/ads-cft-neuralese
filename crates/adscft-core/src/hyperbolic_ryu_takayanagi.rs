@@ -114,7 +114,6 @@ pub struct RyuTakayanagiReport {
     pub strong_subadditivity_margin: f64,
     pub strong_subadditivity_satisfied: bool,
     pub holographic_mutual_info_a_c: f64,
-    pub area_law_compression_ratio_x: f64,
 }
 
 /// Runs the full Hyperbolic AdS_3 / CFT_2 Ryu-Takayanagi verification suite.
@@ -164,15 +163,12 @@ pub fn run_ryu_takayanagi_suite() -> RyuTakayanagiReport {
     let s_b = calabrese_cardy_entropy(c_central, th_b, eps);
     let ssa_margin = (s_ab + s_bc) - (s_abc + s_b);
 
-    // 4. Holographic Mutual Information & Area-Law Bulk Compression over `N=1024` boundary tokens:
-    // Flat all-to-all N x N entanglement requires O(N^2) vs AdS MERA O(N) / RT geodesic O(log N)
+    // 4. Holographic Mutual Information for adjacent boundary regions.
     let s_a = calabrese_cardy_entropy(c_central, th_a, eps);
     let s_c = calabrese_cardy_entropy(c_central, th_c, eps);
     // Disjoint nearby intervals A and C separated by gap B: I(A:C) = S(A) + S(C) - S(A U C)
     let s_ac_union = s_abc + s_b; // RT phase-transition connected vs disconnected saddle
     let mut_info = (s_a + s_c - s_ac_union.min(s_a + s_c)).max(0.0);
-
-    let area_ratio = 1024.0_f64 / (0.5 * calabrese_cardy_entropy(3.0, 1.0, eps));
 
     RyuTakayanagiReport {
         central_charge_c: c_central,
@@ -186,7 +182,6 @@ pub fn run_ryu_takayanagi_suite() -> RyuTakayanagiReport {
         strong_subadditivity_margin: ssa_margin,
         strong_subadditivity_satisfied: ssa_margin > 0.0,
         holographic_mutual_info_a_c: mut_info,
-        area_law_compression_ratio_x: area_ratio,
     }
 }
 

@@ -7,7 +7,7 @@
 
 \newtheorem{theorem}{Theorem}
 
-\title{\textbf{AdS-CFT-Neuralese: Hyperbolic Poincar\'e Bulk Geometry,\\Ryu--Takayanagi Entanglement Entropy, and Exact MERA\\Holographic Compression for Continuous Latent AI}}
+\title{\textbf{AdS-CFT-Neuralese: Hyperbolic Poincar\'e Bulk Geometry,\\Ryu--Takayanagi Entanglement Entropy, and Exact MERA\\Holographic Reconstruction for Continuous Latent AI}}
 \author{Song Nguyet Research Collective (\texttt{@song-nguyet})\\ \texttt{https://github.com/song-nguyet/ads-cft-neuralese} --- Release \texttt{v1.0.0}}
 \date{December 2026}
 
@@ -15,14 +15,14 @@
 \maketitle
 
 \begin{abstract}
-Standard Euclidean Transformer attention stores flat key-value caches whose memory scales quadratically in pairwise interaction and linearly in raw context length, obscuring the hierarchical causal tree structure underlying natural language and multi-agent reasoning. We introduce \textbf{AdS-CFT-Neuralese (\texttt{v1.0.0})}, a zero-external-dependency native Rust and LLVM WebAssembly SIMD128 holographic duality engine. Embedding $N$ boundary token agents on the UV conformal boundary ($\mathrm{CFT}_2$) of a negatively curved $(2+1)$-D Anti-de Sitter Poincar\'e bulk ($\mathrm{AdS}_3$), we first certify machine-precision conformal isometry invariance under $PSU(1,1)$ ($<10^{-13}$ drift) and match numerical Poincar\'e geodesic arc lengths to the Calabrese--Cardy holographic Ryu--Takayanagi formula $S_{\mathrm{RT}}(A) = \frac{c}{3}\ln\!\big(\frac{2}{\varepsilon}\sin\frac{\theta}{2}\big)$ while strictly proving Strong Subadditivity $S(AB)+S(BC) \ge S(ABC)+S(B)$ across multi-agent partitions. Second, we implement an exact unitary-isometric Multi-Scale Entanglement Renormalization Ansatz (MERA) bulk tree combining Givens disentanglers and Haar wavelet isometries ($\|V^\top V - I\|_F < 10^{-14}$), compressing $64$ boundary token modes into $4$ IR bulk root nodes ($16\times$ compression) with exact $<10^{-13}$ holographic boundary reconstruction.
+Standard Euclidean Transformer attention stores flat key-value caches whose memory scales quadratically in pairwise interaction and linearly in raw context length, obscuring the hierarchical causal tree structure underlying natural language and multi-agent reasoning. We introduce \textbf{AdS-CFT-Neuralese (\texttt{v1.0.0})}, a zero-external-dependency native Rust and LLVM WebAssembly SIMD128 holographic duality engine. Embedding $N$ boundary token agents on the UV conformal boundary ($\mathrm{CFT}_2$) of a negatively curved $(2+1)$-D Anti-de Sitter Poincar\'e bulk ($\mathrm{AdS}_3$), we first certify machine-precision conformal isometry invariance under $PSU(1,1)$ ($<10^{-13}$ drift) and match numerical Poincar\'e geodesic arc lengths to the Calabrese--Cardy holographic Ryu--Takayanagi formula $S_{\mathrm{RT}}(A) = \frac{c}{3}\ln\!\big(\frac{2}{\varepsilon}\sin\frac{\theta}{2}\big)$ while strictly proving Strong Subadditivity $S(AB)+S(BC) \ge S(ABC)+S(B)$ across multi-agent partitions. Second, we implement an exact unitary-isometric Multi-Scale Entanglement Renormalization Ansatz (MERA) bulk tree combining Givens disentanglers and Haar wavelet isometries ($\|V^\top V - I\|_F < 10^{-14}$), reducing $64$ boundary token modes to $4$ IR bulk root nodes ($16\times$ bulk-IR shape ratio) while retaining $60$ detail coefficients. The full $64$-coefficient transform has $1.0\times$ storage compression and supports exact $<10^{-13}$ boundary reconstruction; it is a reversible decomposition rather than a lossy KV-cache compressor.
 \end{abstract}
 
 \section{Poincar\'e $\mathrm{AdS}_3/\mathrm{CFT}_2$ Geometry and Ryu--Takayanagi Minimal Surfaces}
 On the Poincar\'e disk $\mathbb{D} = \{z \in \mathbb{C} : |z| < 1\}$ equipped with metric $ds^2 = \frac{4|dz|^2}{(1-|z|^2)^2}$, the geodesic distance between bulk points $u,v \in \mathbb{D}$ is strictly preserved by conformal M\"obius isometries $T(z) = e^{i\phi}\frac{z-a}{1-\bar{a}z} \in PSU(1,1)$. By the Ryu--Takayanagi correspondence, the entanglement entropy of a contiguous coalition $A$ of angular width $\theta$ equals the normalized minimal bulk geodesic area $\mathcal{A}(\gamma_A)/(4G_N)$, reproducing logarithmic Calabrese--Cardy scaling and geometric Strong Subadditivity via intersecting minimal curves.
 
 \section{Unitary MERA Tensor Network Reconstruction}
-Coarse-graining $64$ boundary tokens across $4$ alternating layers of orthogonal Givens disentanglers $G(\theta_l) \in SO(2)$ and Haar isometric wavelets yields $4$ IR bulk root modes ($16\times$ state reduction) while maintaining exact unitary-isometric invertibility.
+Coarse-graining $64$ boundary tokens across $4$ alternating layers of orthogonal Givens disentanglers $G(\theta_l) \in SO(2)$ and Haar isometric wavelets yields $4$ IR bulk root modes ($16\times$ bulk-IR shape ratio). Exact unitary-isometric invertibility requires retaining the $60$ orthogonal detail scalars, for $64$ stored coefficients in total ($1.0\times$ storage).
 
 \section{Verified Native Telemetry}
 \begin{figure}[h]
@@ -43,7 +43,7 @@ $PSU(1,1)$ Conformal Bulk Isometry & $\max |d_{\mathbb{H}}(T(u),T(v)) - d_{\math
 Ryu--Takayanagi vs.\ Calabrese--Cardy Law & $\max_{\theta}|S_{\mathrm{geo}}(\theta) - \frac{c}{3}\ln(\frac{2}{\varepsilon}\sin\frac{\theta}{2})|$ & $\mathbf{< 10^{-3}}$ ($\varepsilon=10^{-4}$) \\
 Coalition Strong Subadditivity (SSA) & $S(AB)+S(BC) - S(ABC) - S(B)$ & $\mathbf{> 0.50}$ (Strictly Positive) \\
 MERA Givens + Haar Isometry Error & $\max \|V^\top V - I\|_F$ & $\mathbf{< 10^{-14}}$ \\
-Holographic Boundary Reconstruction ($64 \to 4$) & $\|\psi_{\mathrm{UV}} - \psi_{\mathrm{recon}}\|_2$ & $\mathbf{< 10^{-13}}$ ($16\times$ Bulk Compression) \\
+Holographic Boundary Reconstruction ($64 \to 4$ IR + $60$ detail) & $\|\psi_{\mathrm{UV}} - \psi_{\mathrm{recon}}\|_2$ & $\mathbf{< 10^{-13}}$ ($16\times$ IR ratio; $1.0\times$ storage) \\
 \bottomrule
 \end{tabular}%
 }
