@@ -1,5 +1,7 @@
 # ADS-CFT-NEURALESE — Hyperbolic Poincaré Bulk, Ryu–Takayanagi Entanglement Entropy & MERA Holography
 
+> 📖 **[ads-cft-neuralese Explained — scientific explainer EN/VI / Giải thích khoa học song ngữ](https://song-nguyet.github.io/ads-cft-neuralese-explained.html)**
+
 > **Zenodo DOI:** [`10.5281/zenodo.25467782`](https://doi.org/10.5281/zenodo.25467782) (record version `1.0.0`; archived from the archive-only patch release `v1.0.1`).
 
 <p align="center">
