@@ -98,3 +98,16 @@ theorem mera_compression_ratio : 64 / 4 = 16 := by decide +kernel
 theorem mera_two_levels : 64 / 4 = 16 ∧ 16 / 4 = 4 := by decide +kernel
 
 end Neuralese.AdSCFT
+
+namespace Neuralese.AdSCFT
+
+theorem givens_compose (c1 s1 c2 s2 : Rat) :
+    gmul (givens c1 s1) (givens c2 s2) =
+      givens (c1*c2 - s1*s2) (s1*c2 + c1*s2) := by
+  apply g2_ext <;> simp [gmul, givens] <;> grind
+
+theorem givens_inverse (c s : Rat) (h : c^2 + s^2 = 1) :
+    gmul (givens c s) (givens c (-s)) = gid := by
+  apply g2_ext <;> simp [gmul, givens, gid] <;> grind
+
+end Neuralese.AdSCFT
