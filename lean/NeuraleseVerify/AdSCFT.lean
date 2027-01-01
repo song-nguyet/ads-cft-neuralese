@@ -46,6 +46,11 @@ theorem boost_preserves_Mink (u t1 x1 y1 t2 x2 y2 : Rat) (hu : 1 - u^2 ≠ 0) :
 /-- Rational point on the unit hyperbola gives the closed boost factor. -/
 theorem boost_identity_zero : boost 0 3 1 2 = (3, 1, 2) := by decide +kernel
 
+/-- Zero rapidity acts as identity on every event. -/
+theorem boost_zero (t x y : Rat) : boost 0 t x y = (t, x, y) := by
+  simp [boost]
+  constructor <;> grind
+
 /-- A 2x2 Givens disentangler matrix. -/
 structure G2 where
   g00 : Rat
@@ -109,5 +114,18 @@ theorem givens_compose (c1 s1 c2 s2 : Rat) :
 theorem givens_inverse (c s : Rat) (h : c^2 + s^2 = 1) :
     gmul (givens c s) (givens c (-s)) = gid := by
   apply g2_ext <;> simp [gmul, givens, gid] <;> grind
+
+theorem gtrans_givens (c s : Rat) : gtrans (givens c s) = givens c (-s) := by
+  apply g2_ext <;> simp [gtrans, givens]
+
+theorem givens_orthogonal_right (c s : Rat) (h : c^2 + s^2 = 1) :
+    gmul (givens c s) (gtrans (givens c s)) = gid := by
+  apply g2_ext <;> simp [gmul, gtrans, givens, gid] <;> grind
+
+def det2 (A : G2) : Rat := A.g00 * A.g11 - A.g01 * A.g10
+
+theorem givens_det_one (c s : Rat) (h : c^2 + s^2 = 1) :
+    det2 (givens c s) = 1 := by
+  simp [det2, givens]; grind
 
 end Neuralese.AdSCFT
