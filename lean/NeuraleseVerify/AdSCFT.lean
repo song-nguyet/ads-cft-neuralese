@@ -141,4 +141,18 @@ theorem givens_scale (c s t x y : Rat) :
 theorem givens_identity : givens 1 0 = gid := by
   apply g2_ext <;> simp [givens, gid]
 
+theorem det2_id : det2 gid = 1 := by decide +kernel
+
+theorem det2_mul (A B : G2) : det2 (gmul A B) = det2 A * det2 B := by
+  cases A with
+  | mk a00 a01 a10 a11 =>
+    cases B with
+    | mk b00 b01 b10 b11 =>
+      simp [det2, gmul]
+      grind
+
+theorem det2_trans (A : G2) : det2 (gtrans A) = det2 A := by
+  cases A with
+  | mk a00 a01 a10 a11 => simp [det2, gtrans]; grind
+
 end Neuralese.AdSCFT
