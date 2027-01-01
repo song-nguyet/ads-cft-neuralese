@@ -1,0 +1,2472 @@
+{
+  "version": "1.0.0",
+  "analysis": {
+    "version": 1,
+    "runId": "69e0e455-a279-470a-b389-f93efac0c673",
+    "status": "complete",
+    "expectedFiles": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/release_matrix_and_pdf.yml",
+      ".zenodo.json",
+      "CITATION.cff",
+      "Cargo.toml",
+      "README.md",
+      "artifacts/adscft_telemetry.json",
+      "codemeta.json",
+      "crates/adscft-cli/Cargo.toml",
+      "crates/adscft-cli/src/main.rs",
+      "crates/adscft-core/Cargo.toml",
+      "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "crates/adscft-core/src/lib.rs",
+      "crates/adscft-core/src/mera_holography.rs",
+      "crates/adscft-core/tests/claim_scope.rs",
+      "docs/adscft_kernels.wasm",
+      "docs/explained.html",
+      "docs/index.html",
+      "lean/NeuraleseVerify.lean",
+      "lean/NeuraleseVerify/AdSCFT.lean",
+      "lean/NeuraleseVerify/Basic.lean",
+      "lean/README.md",
+      "lean/lake-manifest.json",
+      "lean/lakefile.toml",
+      "paper/main_ads_cft_neuralese.tex",
+      "scripts/render_adscft_telemetry.py",
+      "wasm/adscft_kernels.c"
+    ],
+    "completedFiles": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/release_matrix_and_pdf.yml",
+      ".zenodo.json",
+      "CITATION.cff",
+      "Cargo.toml",
+      "README.md",
+      "artifacts/adscft_telemetry.json",
+      "codemeta.json",
+      "crates/adscft-cli/Cargo.toml",
+      "crates/adscft-cli/src/main.rs",
+      "crates/adscft-core/Cargo.toml",
+      "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "crates/adscft-core/src/lib.rs",
+      "crates/adscft-core/src/mera_holography.rs",
+      "crates/adscft-core/tests/claim_scope.rs",
+      "docs/adscft_kernels.wasm",
+      "docs/explained.html",
+      "docs/index.html",
+      "lean/NeuraleseVerify.lean",
+      "lean/NeuraleseVerify/AdSCFT.lean",
+      "lean/NeuraleseVerify/Basic.lean",
+      "lean/README.md",
+      "lean/lake-manifest.json",
+      "lean/lakefile.toml",
+      "paper/main_ads_cft_neuralese.tex",
+      "scripts/render_adscft_telemetry.py",
+      "wasm/adscft_kernels.c"
+    ],
+    "failures": []
+  },
+  "project": {
+    "name": "ads-cft-neuralese",
+    "languages": [
+      "c",
+      "cff",
+      "html",
+      "json",
+      "lean",
+      "markdown",
+      "python",
+      "rust",
+      "tex",
+      "toml",
+      "wasm",
+      "yaml"
+    ],
+    "frameworks": [
+      "GitHub Actions"
+    ],
+    "description": "Dự án mô hình hóa AdS₃/CFT₂ bằng Rust không phụ thuộc crate ngoài, hiện thực hóa bulk hyperbolic Poincaré, công thức Ryu–Takayanagi cho entanglement entropy và mạng tensor MERA, kèm CLI kiểm chứng telemetry, kernel WASM SIMD128, chứng minh hình thức bằng Lean và paper LaTeX.",
+    "analyzedAt": "2027-01-01T03:15:39.101Z",
+    "gitCommitHash": "582b28b70ed77b73cd223b040182020e2db96309"
+  },
+  "nodes": [
+    {
+      "id": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "type": "file",
+      "name": "hyperbolic_ryu_takayanagi.rs",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "summary": "Hiện thực bulk hyperbolic Poincaré đĩa (AdS₃) bằng số phức tùy chỉnh C2, kiểm chứng bất biến đẳng cự PSU(1,1), tích phân độ dài trắc địa Ryu–Takayanagi và so khớp với công thức Calabrese–Cardy, đồng thời xác nhận strong subadditivity và mutual information.",
+      "tags": [
+        "holography",
+        "ryu-takayanagi",
+        "hyperbolic-geometry",
+        "entanglement-entropy",
+        "numerical-physics"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Rust không dùng crate ngoài; dùng kiểu C2 tự cài đặt các phép toán số phức và lưới tích phân phi đều theo hàm mũ để xử lý họng AdS gần biên."
+    },
+    {
+      "id": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:C2",
+      "type": "class",
+      "name": "C2",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        17,
+        20
+      ],
+      "summary": "Struct số phức nhỏ gọn (re, im) với các phép cộng, trừ, nhân, chia, liên hợp, bình phương môđun và môđun, dùng làm nền tảng cho hình học Poincaré.",
+      "tags": [
+        "data-model",
+        "complex-numbers",
+        "utility",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:RyuTakayanagiReport",
+      "type": "class",
+      "name": "RyuTakayanagiReport",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        105,
+        117
+      ],
+      "summary": "Struct báo cáo tập hợp hằng số trung tâm c, ngưỡng UV epsilon, sai số đẳng cự, sai số trắc địa so với CFT, các giá trị entropy khoảng, biên strong subadditivity và mutual information.",
+      "tags": [
+        "data-model",
+        "report",
+        "telemetry",
+        "ryu-takayanagi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:new",
+      "type": "function",
+      "name": "new",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        23,
+        25
+      ],
+      "summary": "Khởi tạo số phức C2 từ phần thực và phần ảo.",
+      "tags": [
+        "constructor",
+        "complex-numbers",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:add",
+      "type": "function",
+      "name": "add",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        26,
+        28
+      ],
+      "summary": "Cộng hai số phức C2.",
+      "tags": [
+        "operator",
+        "complex-numbers",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:sub",
+      "type": "function",
+      "name": "sub",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        29,
+        31
+      ],
+      "summary": "Trừ hai số phức C2.",
+      "tags": [
+        "operator",
+        "complex-numbers",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:mul",
+      "type": "function",
+      "name": "mul",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        32,
+        34
+      ],
+      "summary": "Nhân hai số phức C2.",
+      "tags": [
+        "operator",
+        "complex-numbers",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:conj",
+      "type": "function",
+      "name": "conj",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        35,
+        37
+      ],
+      "summary": "Trả về số phức liên hợp của C2.",
+      "tags": [
+        "operator",
+        "complex-numbers",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:div",
+      "type": "function",
+      "name": "div",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        38,
+        41
+      ],
+      "summary": "Chia hai số phức C2 với mẫu số là môđun bình phương của số chia.",
+      "tags": [
+        "operator",
+        "complex-numbers",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:abs_sq",
+      "type": "function",
+      "name": "abs_sq",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        42,
+        44
+      ],
+      "summary": "Tính bình phương môđun của số phức C2.",
+      "tags": [
+        "math",
+        "complex-numbers",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:abs",
+      "type": "function",
+      "name": "abs",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        45,
+        47
+      ],
+      "summary": "Tính môđun của số phức C2 qua căn bậc hai của abs_sq.",
+      "tags": [
+        "math",
+        "complex-numbers",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:poincare_distance",
+      "type": "function",
+      "name": "poincare_distance",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        53,
+        57
+      ],
+      "summary": "Tính khoảng cách hyperbolic chính xác trong đĩa Poincaré bằng công thức arccosh(1 + 2|u−v|² / ((1−|u|²)(1−|v|²))) với chặn mẫu số nhỏ.",
+      "tags": [
+        "hyperbolic-geometry",
+        "distance",
+        "poincare-disk",
+        "math"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:psu11_isometry",
+      "type": "function",
+      "name": "psu11_isometry",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        61,
+        66
+      ],
+      "summary": "Áp dụng phép đẳng cự conformal bảo toàn định hướng thuộc PSU(1,1) lên điểm z theo công thức e^{iφ}(z−a)/(1−conj(a)z).",
+      "tags": [
+        "hyperbolic-geometry",
+        "isometry",
+        "mobius",
+        "psu11"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:integrate_rt_geodesic_length",
+      "type": "function",
+      "name": "integrate_rt_geodesic_length",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        72,
+        95
+      ],
+      "summary": "Tích phân số độ dài cung trắc địa Poincaré nối hai điểm biên tại góc ±θ/2 (bán kính 1−ε) trên lưới phi đều tập trung theo hàm mũ để xử lý họng AdS gần biên.",
+      "tags": [
+        "ryu-takayanagi",
+        "geodesic",
+        "numerical-integration",
+        "hyperbolic-geometry"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:calabrese_cardy_entropy",
+      "type": "function",
+      "name": "calabrese_cardy_entropy",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        99,
+        102
+      ],
+      "summary": "Tính entropy rối lượng tử theo công thức đóng Calabrese–Cardy S = (c/3)·ln((2/ε)·sin(θ/2)) cho khoảng biên có độ mở góc θ.",
+      "tags": [
+        "entanglement-entropy",
+        "cft",
+        "calabrese-cardy",
+        "formula"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:run_ryu_takayanagi_suite",
+      "type": "function",
+      "name": "run_ryu_takayanagi_suite",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        120,
+        186
+      ],
+      "summary": "Chạy bộ kiểm chứng đầy đủ: bất biến đẳng cự PSU(1,1) trên các cặp điểm bulk, so khớp tích phân trắc địa với công thức CFT, chứng nhận strong subadditivity và tính mutual information lượng tử, trả về RyuTakayanagiReport.",
+      "tags": [
+        "test-suite",
+        "verification",
+        "ryu-takayanagi",
+        "telemetry"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:test_poincare_isometry_ryu_takayanagi_and_strong_subadditivity",
+      "type": "function",
+      "name": "test_poincare_isometry_ryu_takayanagi_and_strong_subadditivity",
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "lineRange": [
+        193,
+        207
+      ],
+      "summary": "Unit test khẳng định sai số đẳng cự dưới 1e-13, sai số trắc địa/CFT dưới 2e-3 và strong subadditivity được thỏa với biên dương.",
+      "tags": [
+        "test",
+        "verification",
+        "ryu-takayanagi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:crates/adscft-core/src/lib.rs",
+      "type": "file",
+      "name": "lib.rs",
+      "filePath": "crates/adscft-core/src/lib.rs",
+      "summary": "Crate root của adscft-core khai báo hai module công khai hyperbolic_ryu_takayanagi và mera_holography, đóng vai trò barrel cho thư viện lõi.",
+      "tags": [
+        "entry-point",
+        "barrel",
+        "module-root"
+      ],
+      "complexity": "simple",
+      "languageNotes": "File lib.rs chỉ gồm hai câu lệnh pub mod, không có logic hay phụ thuộc crate ngoài."
+    },
+    {
+      "id": "file:crates/adscft-core/src/mera_holography.rs",
+      "type": "file",
+      "name": "mera_holography.rs",
+      "filePath": "crates/adscft-core/src/mera_holography.rs",
+      "summary": "Hiện thực mạng tensor MERA đơn nhất/đẳng cự 64→4 với các Givens disentangler và coarsener Haar, kiểm chứng độ đơn nhất đẳng cự, tái dựng biên chính xác khi giữ đủ hệ số chi tiết và ước lượng cắt causal cone.",
+      "tags": [
+        "mera",
+        "tensor-network",
+        "holography",
+        "renormalization",
+        "numerical-physics"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Rust thuần không phụ thuộc crate; dùng mảng f64 và vòng lặp Givens xoay cặp phần tử lân cận."
+    },
+    {
+      "id": "class:crates/adscft-core/src/mera_holography.rs:MeraReport",
+      "type": "class",
+      "name": "MeraReport",
+      "filePath": "crates/adscft-core/src/mera_holography.rs",
+      "lineRange": [
+        14,
+        25
+      ],
+      "summary": "Struct báo cáo kết quả MERA gồm số site UV/IR, độ sâu lớp, sai số đơn nhất, sai số tái dựng biên, tỉ lệ bulk/IR, số hệ số chi tiết đã lưu và số cắt causal cone mỗi lớp.",
+      "tags": [
+        "data-model",
+        "report",
+        "telemetry",
+        "mera"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/mera_holography.rs:apply_givens_disentangler",
+      "type": "function",
+      "name": "apply_givens_disentangler",
+      "filePath": "crates/adscft-core/src/mera_holography.rs",
+      "lineRange": [
+        28,
+        39
+      ],
+      "summary": "Áp dụng phép quay Givens 2x2 góc theta lên các cặp phần tử lân cận của vector trạng thái với độ dịch vòng shift.",
+      "tags": [
+        "linear-algebra",
+        "givens-rotation",
+        "mera",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/adscft-core/src/mera_holography.rs:run_mera_holographic_decomposition",
+      "type": "function",
+      "name": "run_mera_holographic_decomposition",
+      "filePath": "crates/adscft-core/src/mera_holography.rs",
+      "lineRange": [
+        50,
+        140
+      ],
+      "summary": "Thực thi phân rã MERA 64→4 đơn nhất/đẳng cự: kiểm tra trực giao Givens và Haar, dựng trạng thái biên chuẩn hóa, coarsen qua 4 lớp giữ chi tiết, rồi tái dựng ngược và đo sai số tái dựng, tỉ lệ nén và cắt causal cone.",
+      "tags": [
+        "mera",
+        "holography",
+        "reconstruction",
+        "verification"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:crates/adscft-core/src/mera_holography.rs:run_mera_holographic_compression",
+      "type": "function",
+      "name": "run_mera_holographic_compression",
+      "filePath": "crates/adscft-core/src/mera_holography.rs",
+      "lineRange": [
+        144,
+        146
+      ],
+      "summary": "Bí danh tương thích API cũ, ủy quyền cho run_mera_holographic_decomposition vì phép biến đổi không nén mất mát mà tái dựng chính xác nhờ giữ chi tiết.",
+      "tags": [
+        "api-compatibility",
+        "wrapper",
+        "mera"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/src/mera_holography.rs:test_mera_isometric_unitarity_and_exact_holographic_reconstruction",
+      "type": "function",
+      "name": "test_mera_isometric_unitarity_and_exact_holographic_reconstruction",
+      "filePath": "crates/adscft-core/src/mera_holography.rs",
+      "lineRange": [
+        153,
+        163
+      ],
+      "summary": "Unit test khẳng định cấu trúc 64→4, độ đơn nhất dưới 1e-14, tái dựng dưới 1e-13, tỉ lệ bulk/IR 16, 60 hệ số chi tiết và tổng 64 hệ số được lưu.",
+      "tags": [
+        "test",
+        "verification",
+        "mera"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/ci.yml",
+      "type": "pipeline",
+      "name": "ci.yml",
+      "filePath": ".github/workflows/ci.yml",
+      "summary": "GitHub Actions workflow chạy kiểm thử Rust zero-dependency, xác minh CLI telemetry xác định (verify-all) và cổng chống drift dữ liệu telemetry đã commit trên mọi push vào main và pull request.",
+      "tags": [
+        "ci-cd",
+        "github-actions",
+        "rust",
+        "telemetry",
+        "verification"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Workflow đơn job trên ubuntu-latest; cổng drift được viết bằng Python inline so sánh JSON telemetry hiện tại với bản commit HEAD, bỏ qua các trường thời gian và dùng dung sai tương đối/tuyệt đối 1e-4/1e-6."
+    },
+    {
+      "id": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "type": "pipeline",
+      "name": "release_matrix_and_pdf.yml",
+      "filePath": ".github/workflows/release_matrix_and_pdf.yml",
+      "summary": "GitHub Actions workflow biên dịch paper LaTeX bằng Tectonic, đóng gói PDF và WASM SIMD kernel làm artifact, đồng thời build ma trận binary native adscft-cli cho Linux, macOS ARM64 và Windows rồi đính kèm vào GitHub Release.",
+      "tags": [
+        "ci-cd",
+        "github-actions",
+        "release",
+        "cross-platform",
+        "latex"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Gồm hai job độc lập: build-paper-pdf (Tectonic + upload release) và build-native-binaries dùng strategy matrix với fail-fast: false; bước upload lên release chỉ chạy khi sự kiện là release và cần quyền contents: write."
+    },
+    {
+      "id": "config:.zenodo.json",
+      "type": "config",
+      "name": ".zenodo.json",
+      "filePath": ".zenodo.json",
+      "summary": "Bản ghi metadata Zenodo cho bộ mã nguồn: tiêu đề, mô tả, phiên bản 1.0.0, giấy phép MIT, tác giả, từ khóa và các định danh liên quan (CLAIMS.md, ROADMAP.md) cùng ghi chú phạm vi formal-model layer IX.",
+      "tags": [
+        "configuration",
+        "metadata",
+        "zenodo",
+        "archival",
+        "citation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "Cargo.toml",
+      "summary": "Manifest workspace Cargo khai báo hai crate thành viên adscft-core và adscft-cli, kèm cấu hình profile release tối ưu (opt-level 3, LTO toàn cục, codegen-units 1).",
+      "tags": [
+        "configuration",
+        "cargo",
+        "workspace",
+        "build-system",
+        "rust"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Tài liệu tổng quan dự án giới thiệu bulk hyperbolic Poincaré, entanglement entropy Ryu–Takayanagi và mạng tensor MERA, các badge CI/WASM/release, liên kết studio và paper, trạng thái bằng chứng Baseline 2026 cùng phần giải thích tiếng Việt và giấy phép MIT.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "holography",
+        "bilingual"
+      ],
+      "complexity": "simple",
+      "languageNotes": "README song ngữ Anh–Việt với badge Markdown/HTML nhúng và liên kết tới Zenodo DOI, studio WASM SIMD128 và PDF paper."
+    },
+    {
+      "id": "config:codemeta.json",
+      "type": "config",
+      "name": "codemeta.json",
+      "filePath": "codemeta.json",
+      "summary": "Metadata CodeMeta 2.0 mô tả phần mềm (tên, phiên bản 1.0.0, giấy phép MIT, ngôn ngữ Rust/WebAssembly, tác giả, từ khóa, ngày công bố và liên kết CLAIMS/REPRO) phục vụ lập chỉ mục và trích dẫn.",
+      "tags": [
+        "configuration",
+        "metadata",
+        "codemeta",
+        "citation",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:lean/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "lean/README.md",
+      "summary": "Tài liệu hướng dẫn thư mục chứng minh Lean 4 của dự án: liệt kê các tệp mô hình AdSCFT.lean và Basic.lean, cách build bằng lake, các định lý chính và phạm vi giới hạn của mô hình đại số.",
+      "tags": [
+        "tài-liệu",
+        "lean-4",
+        "chứng-minh-hình-thức",
+        "hướng-dẫn"
+      ],
+      "complexity": "simple",
+      "languageNotes": "README mô tả mô hình Lean 4 chỉ dùng kernel, dùng decide +kernel cho số học hữu hạn và không có sorry hay axiom tùy chỉnh."
+    },
+    {
+      "id": "config:lean/lake-manifest.json",
+      "type": "config",
+      "name": "lake-manifest.json",
+      "filePath": "lean/lake-manifest.json",
+      "summary": "Manifest của Lake ghi nhận phiên bản định dạng 1.3.0, thư mục gói rỗng và tên gói «neuralese-lean-ads_cft_neuralese» với toolchain cố định tắt.",
+      "tags": [
+        "cấu-hình",
+        "lake",
+        "lean-4",
+        "manifest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:lean/lakefile.toml",
+      "type": "config",
+      "name": "lakefile.toml",
+      "filePath": "lean/lakefile.toml",
+      "summary": "Cấu hình dự án Lake khai báo gói neuralese-lean-ads_cft_neuralese phiên bản 1.0.0, target mặc định là thư viện Lean NeuraleseVerify.",
+      "tags": [
+        "cấu-hình",
+        "lake",
+        "build-system",
+        "lean-4"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:CITATION.cff",
+      "type": "file",
+      "name": "CITATION.cff",
+      "filePath": "CITATION.cff",
+      "summary": "Metadata Citation File Format (CFF 1.2.0) của dự án: khai báo tiêu đề, phiên bản v1.0.0, ngày phát hành 2026-12-15, giấy phép MIT, URL repository và DOI Zenodo kèm danh sách keyword (ads-cft, ryu-takayanagi, mera).",
+      "tags": [
+        "citation-metadata",
+        "citation",
+        "release-info",
+        "zenodo-doi",
+        "configuration"
+      ],
+      "complexity": "simple",
+      "languageNotes": "CFF là YAML có schema chặt; extractor không có parser nên file được đọc trực tiếp từ nguồn."
+    },
+    {
+      "id": "config:artifacts/adscft_telemetry.json",
+      "type": "config",
+      "name": "adscft_telemetry.json",
+      "filePath": "artifacts/adscft_telemetry.json",
+      "summary": "Telemetry đã commit mà CLI sinh ra khi chạy kiểm chứng: runtime_ms = 0.83 cùng hai khối số đo ads3_cft2_ryu_takayanagi (c = 6.00, ε = 1e-4, sai số đẳng cự PSU(1,1) 1e-15, lệch RT so với Calabrese–Cardy 1.3658e-4, biên strong subadditivity +0.610783) và mera_tensor_network (64 site UV → 4 nút IR, 60 hệ số chi tiết, 1.0× nén lưu trữ).",
+      "tags": [
+        "telemetry",
+        "artifact",
+        "benchmark-output",
+        "json",
+        "configuration",
+        "tested"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Là artifact dữ liệu được ghi bởi fs::write trong main.rs và bị unit test claim_scope.rs kiểm tra từng chuỗi số."
+    },
+    {
+      "id": "config:crates/adscft-cli/Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "crates/adscft-cli/Cargo.toml",
+      "summary": "Manifest của crate binary adscft-cli (v1.0.0, edition 2021, MIT), khai báo duy nhất một dependency nội bộ adscft-core qua đường dẫn ../adscft-core.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "cargo-manifest",
+        "rust",
+        "cli"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Rust 2021, path dependency giữ toàn bộ workspace không cần crate ngoài."
+    },
+    {
+      "id": "file:crates/adscft-cli/src/main.rs",
+      "type": "file",
+      "name": "main.rs",
+      "filePath": "crates/adscft-cli/src/main.rs",
+      "summary": "Entry point CLI của dự án: gọi run_ryu_takayanagi_suite và run_mera_holographic_decomposition từ adscft-core, định dạng toàn bộ kết quả thành chuỗi JSON telemetry, ghi ra <out_dir>/adscft_telemetry.json (mặc định thư mục artifacts) và in ra stdout.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "telemetry-report",
+        "orchestration",
+        "rust"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "JSON được dựng bằng format! với chuỗi định dạng viết tay thay vì serde, phù hợp mục tiêu zero-dependency."
+    },
+    {
+      "id": "function:crates/adscft-cli/src/main.rs:run_verification",
+      "type": "function",
+      "name": "run_verification",
+      "filePath": "crates/adscft-cli/src/main.rs",
+      "lineRange": [
+        9,
+        44
+      ],
+      "summary": "Đo thời gian bằng Instant, tạo thư mục đầu ra, chạy cả hai bộ kiểm chứng của core (Ryu–Takayanagi và MERA), rồi lắp thành chuỗi JSON 27 dòng và ghi file adscft_telemetry.json.",
+      "tags": [
+        "orchestration",
+        "telemetry-report",
+        "formatting",
+        "file-io"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/adscft-cli/src/main.rs:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "crates/adscft-cli/src/main.rs",
+      "lineRange": [
+        46,
+        56
+      ],
+      "summary": "Lấy thư mục đầu ra từ argv[2] (mặc định \"artifacts\"), gọi run_verification và in lỗi ra stderr kèm exit code 1 khi thất bại.",
+      "tags": [
+        "entry-point",
+        "argument-parsing",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:crates/adscft-core/Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "crates/adscft-core/Cargo.toml",
+      "summary": "Manifest của thư viện adscft-core (v1.0.0, edition 2021, MIT) với phần [dependencies] hoàn toàn trống, xác nhận ràng buộc zero external crate của lõi hình học hyperbolic và MERA.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "cargo-manifest",
+        "rust",
+        "zero-dependency"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:crates/adscft-core/tests/claim_scope.rs",
+      "type": "file",
+      "name": "claim_scope.rs",
+      "filePath": "crates/adscft-core/tests/claim_scope.rs",
+      "summary": "Integration test bảo vệ phạm vi claim: đọc artifacts/adscft_telemetry.json đã commit và khẳng định telemetry phải chứa đúng các con số MERA (16.00, 60, 64, 1.00) đồng thời không được chứa kv_cache_compression_x hay area_law_compression_ratio_x.",
+      "tags": [
+        "test",
+        "integration-test",
+        "claim-guard",
+        "regression",
+        "telemetry"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/adscft-core/tests/claim_scope.rs:telemetry_discloses_mera_storage_scope",
+      "type": "function",
+      "name": "telemetry_discloses_mera_storage_scope",
+      "filePath": "crates/adscft-core/tests/claim_scope.rs",
+      "lineRange": [
+        5,
+        15
+      ],
+      "summary": "Test #[test] dựng đường dẫn telemetry từ CARGO_MANIFEST_DIR, đọc file và assert các chuỗi số MERA tồn tại còn các tên khóa nén KV-cache/area-law không được xuất hiện.",
+      "tags": [
+        "test",
+        "assertion",
+        "claim-guard",
+        "file-io"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:docs/adscft_kernels.wasm",
+      "type": "file",
+      "name": "adscft_kernels.wasm",
+      "filePath": "docs/adscft_kernels.wasm",
+      "summary": "Module WebAssembly 1.630 byte do clang/LLVM biên dịch từ wasm/adscft_kernels.c: header \\0asm v1 với export wasm_poincare_dist, wasm_mera_haar_coarsen cùng __wasm_call_ctors và bộ export bộ nhớ __data_end/__stack_low/__heap_base; đây là binary thật (không phải stub văn bản) được docs/index.html fetch và instantiate.",
+      "tags": [
+        "wasm-binary",
+        "build-artifact",
+        "simd128",
+        "holographic-kernels",
+        "documentation-asset"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Binary wasm32; import section chứa wbindgen-like ẩn không có, chỉ có hàm thư viện; kiểm tra bằng hexdump vì file không phải văn bản."
+    },
+    {
+      "id": "file:docs/explained.html",
+      "type": "file",
+      "name": "explained.html",
+      "filePath": "docs/explained.html",
+      "summary": "Trang giải thích song ngữ EN/VI gồm 10 mục về đĩa Poincaré, đẳng cự PSU(1,1), Ryu–Takayanagi/Calabrese–Cardy, strong subadditivity và MERA 64 = 4 + 60, kèm số đo tái lập độc lập bằng NumPy và phần nêu thẳng điểm yếu (nút thắt 4 nút chỉ giữ 30.6% năng lượng, hai số hard-code sai 2.385412 và +2.13 trong studio).",
+      "tags": [
+        "documentation",
+        "bilingual",
+        "explainer",
+        "honest-reporting",
+        "static-site"
+      ],
+      "complexity": "complex",
+      "languageNotes": "HTML tĩnh với CSS biến màu và bảng khối chữ nhật; không có JavaScript."
+    },
+    {
+      "id": "file:docs/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "docs/index.html",
+      "summary": "Trang studio GitHub Pages của dự án: fetch và instantiate docs/adscft_kernels.wasm, gọi wasm_poincare_dist để lấy khoảng cách hyperbolic mẫu, vẽ đĩa Poincaré lõm (cung geodesic xấp xỉ) và in log chứa S_RT, SSA và số liệu MERA.",
+      "tags": [
+        "static-site",
+        "demo-studio",
+        "wasm-loader",
+        "canvas",
+        "documentation"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Vanilla JS trong <script> không module; fallback 2.385412 và biên SSA +2.13 được hard-code khi WASM chưa sẵn sàng."
+    },
+    {
+      "id": "file:lean/NeuraleseVerify.lean",
+      "type": "file",
+      "name": "NeuraleseVerify.lean",
+      "filePath": "lean/NeuraleseVerify.lean",
+      "summary": "Module gốc của thư viện Lean NeuraleseVerify, chỉ re-export hai module con NeuraleseVerify.Basic (đại số số hữu tỉ) và NeuraleseVerify.AdSCFT (bất biến hyperbolic và MERA).",
+      "tags": [
+        "barrel",
+        "lean",
+        "formal-proof",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "type": "file",
+      "name": "AdSCFT.lean",
+      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+      "summary": "Lõi chứng minh hình thức bằng Lean 4 cho AdS/CFT: định nghĩa boost Lorentz hữu tỉ u = tanh(χ/2), dạng toàn phương hyperboloid Q(t,x,y) = t² − x² − y², dạng song tuyến Minkowski, cấu trúc ma trận Givens 2×2 và chứng minh bảo toàn Q/Mink, tính trực giao GᵀG = I, bảo toàn chuẩn, tái tạo chính xác biên, cùng tỉ lệ nén MERA 64/4 = 16.",
+      "tags": [
+        "formal-proof",
+        "lean4",
+        "hyperbolic-isometry",
+        "givens-orthogonal",
+        "mera-reconstruction"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Dùng Rat thay vì Mathlib: mọi bước là Số hữu tỉ chính xác, chiến thuật chủ yếu là grind và decide +kernel nên kiểm chứng được bởi kernel Lean mà không cần thư viện ngoài."
+    },
+    {
+      "id": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "file",
+      "name": "Basic.lean",
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "summary": "Lớp bổ trợ đại số số hữu tỉ dùng chung trong namespace Neuralese: các bổ đề về tính dương của 2, tích vô hướng không âm x*x, x² ≥ 0, chia cho số dương, cộng số dương và tương đương a ≤ b ⟺ 0 ≤ b − a.",
+      "tags": [
+        "formal-proof",
+        "lean4",
+        "rational-algebra",
+        "lemma-library",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:paper/main_ads_cft_neuralese.tex",
+      "type": "file",
+      "name": "main_ads_cft_neuralese.tex",
+      "filePath": "paper/main_ads_cft_neuralese.tex",
+      "summary": "Bài báo LaTeX 52 dòng nêu động cơ (KV-cache của Transformer phẳng và bậc hai), tóm tắt kết quả (đẳng cự PSU(1,1) < 1e-13, lệch RT/Calabrese–Cardy < 1e-3 tại ε = 1e-4, SSA > 0.50, isometry MERA < 1e-14), cùng hình assets/adscft_telemetry.png và bảng benchmark xác nhận 0 crate Rust bên ngoài và 1.0× nén lưu trữ.",
+      "tags": [
+        "paper",
+        "latex",
+        "documentation",
+        "benchmark-table",
+        "holographic-duality"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "article 11pt với amsmath/booktabs; bảng dùng \\resizebox để đưa tabular vừa \\textwidth."
+    },
+    {
+      "id": "file:scripts/render_adscft_telemetry.py",
+      "type": "file",
+      "name": "render_adscft_telemetry.py",
+      "filePath": "scripts/render_adscft_telemetry.py",
+      "summary": "Script Python (script-scope, không có hàm) đọc artifacts/adscft_telemetry.json rồi vẽ banner PNG 1360×580 bằng Pillow: panel trái vẽ đĩa Poincaré với ba cung geodesic xấp xỉ và các dòng PSU(1,1)/SSA, panel phải vẽ bốn thẻ số liệu Calabrese–Cardy, isometry, tái tạo biên và phạm vi lưu trữ MERA, lưu vào assets/adscft_telemetry.png.",
+      "tags": [
+        "utility",
+        "visualization",
+        "asset-renderer",
+        "pillow",
+        "data-pipeline"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Pillow với font tuyệt đối /system/fonts/*.ttf (đường dẫn kiểu Android) và toàn bộ mã chạy ở cấp module."
+    },
+    {
+      "id": "file:wasm/adscft_kernels.c",
+      "type": "file",
+      "name": "adscft_kernels.c",
+      "filePath": "wasm/adscft_kernels.c",
+      "summary": "Kernel C freestanding cho wasm32 SIMD128: fast_ln (khai triển chuỗi Halley cắt cụt với chuẩn hóa số mũ) và fast_sqrt (Newton 8 vòng) hỗ trợ wasm_poincare_dist tính khoảng cách hyperbolic chính xác arccosh(1 + 2|u−v|²/((1−|u|²)(1−|v|²))), cùng wasm_mera_haar_coarsen gộp cặp UV thành nút thô theo hệ số 1/√2.",
+      "tags": [
+        "wasm-kernel",
+        "c",
+        "hyperbolic-metric",
+        "mera-coarsening",
+        "llvm-intrinsic"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Hai hàm được export bằng __attribute__((export_name)) để gọi từ JavaScript; include wasm_simd128.h nhưng vòng lặp co Haar vẫn viết dạng scalar, tức SIMD128 chưa thực sự được khai thác trong mã nguồn."
+    },
+    {
+      "id": "function:wasm/adscft_kernels.c:fast_ln",
+      "type": "function",
+      "name": "fast_ln",
+      "filePath": "wasm/adscft_kernels.c",
+      "lineRange": [
+        4,
+        14
+      ],
+      "summary": "Hàm log tự nhiên xấp xỉ không phụ thuộc libm: chuẩn hóa x về khoảng [0.5, 2] bằng nhân/chia lũy thừa 2 rồi khai triển chuỗi y·(1 + y²/3 + y⁴/5 + y⁶/7) và cộng lại 0.6931·k.",
+      "tags": [
+        "math-approximation",
+        "numerics",
+        "utility",
+        "freestanding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:wasm/adscft_kernels.c:fast_sqrt",
+      "type": "function",
+      "name": "fast_sqrt",
+      "filePath": "wasm/adscft_kernels.c",
+      "lineRange": [
+        16,
+        21
+      ],
+      "summary": "Căn bậc hai xấp xỉ bằng phép lặp Newton 8 bước bắt đầu tại g = x, nhanh nhưng không hội tụ an toàn với đối số lớn (điểm yếu được docs/explained.html ghi nhận với sai số tới 3.23 gần vành đĩa).",
+      "tags": [
+        "math-approximation",
+        "numerics",
+        "newton-iteration",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:wasm/adscft_kernels.c:wasm_poincare_dist",
+      "type": "function",
+      "name": "wasm_poincare_dist",
+      "filePath": "wasm/adscft_kernels.c",
+      "lineRange": [
+        24,
+        32
+      ],
+      "summary": "Entry point export sang WebAssembly: tính |u−v|², |u|², |v|² rồi trả về arccosh(1 + 2|u−v|²/((1−|u|²)(1−|v|²) + 1e-18)) bằng fast_ln(x + fast_sqrt(x² − 1)) — tương ứng khoảng cách hyperbolic trên đĩa Poincaré.",
+      "tags": [
+        "wasm-export",
+        "hyperbolic-metric",
+        "geometry",
+        "numerics"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:wasm/adscft_kernels.c:wasm_mera_haar_coarsen",
+      "type": "function",
+      "name": "wasm_mera_haar_coarsen",
+      "filePath": "wasm/adscft_kernels.c",
+      "lineRange": [
+        35,
+        41
+      ],
+      "summary": "Export một bước co Haar của MERA (N → N/2): với mỗi j, coarse[j] = (uv[2j] + uv[2j+1])/√2, tức phép biến đổi trực giao giữ năng lượng dùng cho tầng IR của bulk.",
+      "tags": [
+        "wasm-export",
+        "mera-coarsening",
+        "haar-wavelet",
+        "signal-transform"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lean/NeuraleseVerify/Basic.lean:rat_mul_self_nonneg",
+      "type": "function",
+      "name": "rat_mul_self_nonneg",
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "lineRange": [
+        17,
+        23
+      ],
+      "summary": "Bổ đề nền: với mọi số hữu tỉ x, x·x ≥ 0; chứng minh bằng chia trường hợp dấu và bổ đề Rat.mul_nonneg.",
+      "tags": [
+        "lean-theorem",
+        "rational-algebra",
+        "order",
+        "nonnegativity"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lean/NeuraleseVerify/Basic.lean:rat_sq_nonneg",
+      "type": "function",
+      "name": "rat_sq_nonneg",
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "lineRange": [
+        25,
+        28
+      ],
+      "summary": "Suy ra x² ≥ 0 bằng cách viết x² = x·x rồi áp rat_mul_self_nonneg.",
+      "tags": [
+        "lean-theorem",
+        "rational-algebra",
+        "square",
+        "nonnegativity"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lean/NeuraleseVerify/Basic.lean:rat_div_nonneg",
+      "type": "function",
+      "name": "rat_div_nonneg",
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "lineRange": [
+        30,
+        32
+      ],
+      "summary": "Chứng minh thương a/b không âm khi a ≥ 0 và b > 0, thông qua Rat.div_def và tính dương của nghịch đảo.",
+      "tags": [
+        "lean-theorem",
+        "rational-algebra",
+        "division",
+        "order"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lean/NeuraleseVerify/Basic.lean:rat_div_pos",
+      "type": "function",
+      "name": "rat_div_pos",
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "lineRange": [
+        34,
+        36
+      ],
+      "summary": "Chứng minh thương a/b dương khi cả a và b dương, dùng Rat.mul_pos và Rat.inv_pos.",
+      "tags": [
+        "lean-theorem",
+        "rational-algebra",
+        "division",
+        "positivity"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:boost_preserves_Q",
+      "type": "function",
+      "name": "boost_preserves_Q",
+      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+      "lineRange": [
+        33,
+        37
+      ],
+      "summary": "Chứng minh boost Lorentz hữu tỉ giữ nguyên dạng toàn phương hyperboloid Q(t,x,y) = t² − x² − y² khi 1 − u² ≠ 0 — nội dung đại số của kiểm tra đẳng cự PSU(1,1).",
+      "tags": [
+        "lean-theorem",
+        "lorentz-boost",
+        "isometry",
+        "hyperboloid"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:boost_preserves_Mink",
+      "type": "function",
+      "name": "boost_preserves_Mink",
+      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+      "lineRange": [
+        39,
+        44
+      ],
+      "summary": "Chứng minh boost bảo toàn dạng song tuyến Minkowski ⟨p,q⟩ = t₁t₂ − x₁x₂ − y₁y₂, kéo theo khoảng cách hyperbolic bất biến dưới đẳng cự.",
+      "tags": [
+        "lean-theorem",
+        "minkowski-form",
+        "isometry",
+        "invariance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_orthogonal",
+      "type": "function",
+      "name": "givens_orthogonal",
+      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+      "lineRange": [
+        73,
+        75
+      ],
+      "summary": "Chứng minh ma trận Givens G(c,s) với c² + s² = 1 là trực giao: GᵀG = I, tức disentangler MERA là phép unita.",
+      "tags": [
+        "lean-theorem",
+        "givens-rotation",
+        "orthogonality",
+        "mera"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_preserves_norm",
+      "type": "function",
+      "name": "givens_preserves_norm",
+      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+      "lineRange": [
+        78,
+        80
+      ],
+      "summary": "Chứng minh phép xoay Givens bảo toàn chuẩn Euclidean: (cx − sy)² + (sx + cy)² = x² + y².",
+      "tags": [
+        "lean-theorem",
+        "givens-rotation",
+        "norm-preservation",
+        "mera"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_reconstructs",
+      "type": "function",
+      "name": "givens_reconstructs",
+      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+      "lineRange": [
+        84,
+        91
+      ],
+      "summary": "Chứng minh ma trận chuyển vị của Givens là nghịch đảo chính xác, nên bước tái tạo biên của MERA có sai số bằng 0.",
+      "tags": [
+        "lean-theorem",
+        "mera",
+        "reconstruction",
+        "invertibility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:mera_compression_ratio",
+      "type": "function",
+      "name": "mera_compression_ratio",
+      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+      "lineRange": [
+        95,
+        95
+      ],
+      "summary": "Chứng minh tỉ lệ nén MERA 64 → 4 đúng bằng 16 (tỉ lệ hình dạng bulk/IR được telemetry công bố).",
+      "tags": [
+        "lean-theorem",
+        "mera",
+        "compression-ratio",
+        "arithmetic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:mera_two_levels",
+      "type": "function",
+      "name": "mera_two_levels",
+      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+      "lineRange": [
+        98,
+        98
+      ],
+      "summary": "Chứng minh co dyadic hai mức 64 → 16 → 4 (hệ số 4 mỗi bậc) khớp với 4 tầng MERA.",
+      "tags": [
+        "lean-theorem",
+        "mera",
+        "dyadic-coarsening",
+        "arithmetic"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:C2",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:new",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:add",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:sub",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:mul",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:conj",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:div",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:abs_sq",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:abs",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:poincare_distance",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:psu11_isometry",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:integrate_rt_geodesic_length",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:calabrese_cardy_entropy",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:RyuTakayanagiReport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:run_ryu_takayanagi_suite",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/mera_holography.rs",
+      "target": "class:crates/adscft-core/src/mera_holography.rs:MeraReport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/mera_holography.rs",
+      "target": "function:crates/adscft-core/src/mera_holography.rs:run_mera_holographic_decomposition",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/mera_holography.rs",
+      "target": "function:crates/adscft-core/src/mera_holography.rs:run_mera_holographic_compression",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:C2",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:new",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:C2",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:add",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:C2",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:sub",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:C2",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:mul",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:C2",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:conj",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:C2",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:div",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:C2",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:abs_sq",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:C2",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:abs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:add",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:new",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:sub",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:new",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:mul",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:new",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:conj",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:new",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:div",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:new",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:abs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:abs_sq",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:poincare_distance",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:sub",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:poincare_distance",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:abs_sq",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:psu11_isometry",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:new",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:psu11_isometry",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:sub",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:psu11_isometry",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:conj",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:psu11_isometry",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:mul",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:psu11_isometry",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:div",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:integrate_rt_geodesic_length",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:new",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:integrate_rt_geodesic_length",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:psu11_isometry",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:integrate_rt_geodesic_length",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:abs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:run_ryu_takayanagi_suite",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:new",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:run_ryu_takayanagi_suite",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:poincare_distance",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:run_ryu_takayanagi_suite",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:psu11_isometry",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:run_ryu_takayanagi_suite",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:integrate_rt_geodesic_length",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:run_ryu_takayanagi_suite",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:calabrese_cardy_entropy",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:test_poincare_isometry_ryu_takayanagi_and_strong_subadditivity",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:run_ryu_takayanagi_suite",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/mera_holography.rs:run_mera_holographic_decomposition",
+      "target": "function:crates/adscft-core/src/mera_holography.rs:apply_givens_disentangler",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/mera_holography.rs:run_mera_holographic_compression",
+      "target": "function:crates/adscft-core/src/mera_holography.rs:run_mera_holographic_decomposition",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-core/src/mera_holography.rs:test_mera_isometric_unitarity_and_exact_holographic_reconstruction",
+      "target": "function:crates/adscft-core/src/mera_holography.rs:run_mera_holographic_decomposition",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:C2",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "class:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:RyuTakayanagiReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:poincare_distance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:psu11_isometry",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:integrate_rt_geodesic_length",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:calabrese_cardy_entropy",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:run_ryu_takayanagi_suite",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:test_poincare_isometry_ryu_takayanagi_and_strong_subadditivity",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-core/src/mera_holography.rs",
+      "target": "class:crates/adscft-core/src/mera_holography.rs:MeraReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-core/src/mera_holography.rs",
+      "target": "function:crates/adscft-core/src/mera_holography.rs:apply_givens_disentangler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-core/src/mera_holography.rs",
+      "target": "function:crates/adscft-core/src/mera_holography.rs:run_mera_holographic_decomposition",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-core/src/mera_holography.rs",
+      "target": "function:crates/adscft-core/src/mera_holography.rs:run_mera_holographic_compression",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-core/src/mera_holography.rs",
+      "target": "function:crates/adscft-core/src/mera_holography.rs:test_mera_isometric_unitarity_and_exact_holographic_reconstruction",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:crates/adscft-core/tests/claim_scope.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:crates/adscft-cli/src/main.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "config:artifacts/adscft_telemetry.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "config:Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:paper/main_ads_cft_neuralese.tex",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:docs/adscft_kernels.wasm",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:wasm/adscft_kernels.c",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:crates/adscft-cli/src/main.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "config:Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "config:crates/adscft-core/Cargo.toml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "config:crates/adscft-cli/Cargo.toml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "file:crates/adscft-core/src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "file:crates/adscft-cli/src/main.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:crates/adscft-core/src/lib.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:crates/adscft-core/src/mera_holography.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:paper/main_ads_cft_neuralese.tex",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:docs/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.zenodo.json",
+      "target": "config:codemeta.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.zenodo.json",
+      "target": "file:CITATION.cff",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.zenodo.json",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:codemeta.json",
+      "target": "file:CITATION.cff",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:codemeta.json",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lake-manifest.json",
+      "target": "config:lean/lakefile.toml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:crates/adscft-cli/src/main.rs",
+      "target": "function:crates/adscft-cli/src/main.rs:run_verification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/adscft-cli/src/main.rs",
+      "target": "function:crates/adscft-cli/src/main.rs:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:crates/adscft-cli/src/main.rs:main",
+      "target": "function:crates/adscft-cli/src/main.rs:run_verification",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-cli/src/main.rs",
+      "target": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/adscft-cli/src/main.rs",
+      "target": "file:crates/adscft-core/src/mera_holography.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:crates/adscft-cli/src/main.rs:run_verification",
+      "target": "function:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs:run_ryu_takayanagi_suite",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/adscft-cli/src/main.rs:run_verification",
+      "target": "function:crates/adscft-core/src/mera_holography.rs:run_mera_holographic_decomposition",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:crates/adscft-cli/Cargo.toml",
+      "target": "file:crates/adscft-cli/src/main.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/adscft-core/Cargo.toml",
+      "target": "file:crates/adscft-core/src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/adscft-core/Cargo.toml",
+      "target": "file:crates/adscft-core/tests/claim_scope.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/adscft-core/tests/claim_scope.rs",
+      "target": "function:crates/adscft-core/tests/claim_scope.rs:telemetry_discloses_mera_storage_scope",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "config:artifacts/adscft_telemetry.json",
+      "target": "file:crates/adscft-core/tests/claim_scope.rs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:artifacts/adscft_telemetry.json",
+      "target": "file:scripts/render_adscft_telemetry.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/render_adscft_telemetry.py",
+      "target": "file:paper/main_ads_cft_neuralese.tex",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:CITATION.cff",
+      "target": "file:paper/main_ads_cft_neuralese.tex",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:docs/adscft_kernels.wasm",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:docs/adscft_kernels.wasm",
+      "target": "file:wasm/adscft_kernels.c",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:wasm/adscft_kernels.c",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:docs/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:crates/adscft-core/src/mera_holography.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:lean/NeuraleseVerify.lean",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:lean/NeuraleseVerify.lean",
+      "target": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "target": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "target": "file:crates/adscft-core/src/mera_holography.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_ads_cft_neuralese.tex",
+      "target": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_ads_cft_neuralese.tex",
+      "target": "file:crates/adscft-core/src/mera_holography.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:wasm/adscft_kernels.c",
+      "target": "function:wasm/adscft_kernels.c:fast_ln",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:wasm/adscft_kernels.c",
+      "target": "function:wasm/adscft_kernels.c:fast_sqrt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:wasm/adscft_kernels.c",
+      "target": "function:wasm/adscft_kernels.c:wasm_poincare_dist",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:wasm/adscft_kernels.c",
+      "target": "function:wasm/adscft_kernels.c:wasm_mera_haar_coarsen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:wasm/adscft_kernels.c:wasm_poincare_dist",
+      "target": "function:wasm/adscft_kernels.c:fast_ln",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:wasm/adscft_kernels.c:wasm_poincare_dist",
+      "target": "function:wasm/adscft_kernels.c:fast_sqrt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:artifacts/adscft_telemetry.json",
+      "target": "file:crates/adscft-cli/src/main.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:crates/adscft-core/Cargo.toml",
+      "target": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/adscft-core/Cargo.toml",
+      "target": "file:crates/adscft-core/src/mera_holography.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:CITATION.cff",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:CITATION.cff",
+      "target": "config:.zenodo.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:wasm/adscft_kernels.c",
+      "target": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:wasm/adscft_kernels.c",
+      "target": "file:crates/adscft-core/src/mera_holography.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "config:artifacts/adscft_telemetry.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_ads_cft_neuralese.tex",
+      "target": "config:artifacts/adscft_telemetry.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "config:artifacts/adscft_telemetry.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/Basic.lean",
+      "target": "function:lean/NeuraleseVerify/Basic.lean:rat_mul_self_nonneg",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/Basic.lean",
+      "target": "function:lean/NeuraleseVerify/Basic.lean:rat_sq_nonneg",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/Basic.lean",
+      "target": "function:lean/NeuraleseVerify/Basic.lean:rat_div_nonneg",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/Basic.lean",
+      "target": "function:lean/NeuraleseVerify/Basic.lean:rat_div_pos",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:boost_preserves_Q",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:boost_preserves_Mink",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_orthogonal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_preserves_norm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_reconstructs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:mera_compression_ratio",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
+      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:mera_two_levels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:lean/NeuraleseVerify/Basic.lean:rat_sq_nonneg",
+      "target": "function:lean/NeuraleseVerify/Basic.lean:rat_mul_self_nonneg",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/adscft-core/src/lib.rs",
+      "target": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:crates/adscft-core/src/lib.rs",
+      "target": "file:crates/adscft-core/src/mera_holography.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:core",
+      "name": "Tầng lõi AdS₃/CFT₂",
+      "description": "Thư viện lõi zero-dependency của adscft-core: hiện thực bulk hyperbolic Poincaré, công thức Ryu–Takayanagi cho entanglement entropy và mạng tensor MERA, kèm manifest khẳng định không có crate ngoài.",
+      "nodeIds": [
+        "file:crates/adscft-core/src/lib.rs",
+        "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+        "file:crates/adscft-core/src/mera_holography.rs",
+        "config:crates/adscft-core/Cargo.toml"
+      ]
+    },
+    {
+      "id": "layer:cli-telemetry",
+      "name": "Tầng CLI & telemetry",
+      "description": "Entry point CLI chạy các suite kiểm chứng và xuất telemetry JSON, cùng artifact telemetry đã commit và script Python vẽ banner PNG từ các số đo đó.",
+      "nodeIds": [
+        "file:crates/adscft-cli/src/main.rs",
+        "config:crates/adscft-cli/Cargo.toml",
+        "config:artifacts/adscft_telemetry.json",
+        "file:scripts/render_adscft_telemetry.py"
+      ]
+    },
+    {
+      "id": "layer:wasm-web",
+      "name": "WASM & web demo",
+      "description": "Kernel C freestanding biên dịch sang WebAssembly SIMD128, binary .wasm tương ứng và các trang HTML của studio/giải thích song ngữ EN–VI tải và chạy kernel trên trình duyệt.",
+      "nodeIds": [
+        "file:wasm/adscft_kernels.c",
+        "file:docs/adscft_kernels.wasm",
+        "file:docs/index.html",
+        "file:docs/explained.html"
+      ]
+    },
+    {
+      "id": "layer:verification-lean",
+      "name": "Tầng kiểm chứng & chứng minh hình thức",
+      "description": "Integration test chống drift phạm vi claim trên telemetry đã commit và thư viện chứng minh hình thức Lean 4 (bất biến hyperbolic, ma trận Givens, tỉ lệ nén MERA) kèm cấu hình Lake.",
+      "nodeIds": [
+        "file:crates/adscft-core/tests/claim_scope.rs",
+        "file:lean/NeuraleseVerify.lean",
+        "file:lean/NeuraleseVerify/AdSCFT.lean",
+        "file:lean/NeuraleseVerify/Basic.lean",
+        "document:lean/README.md",
+        "config:lean/lakefile.toml",
+        "config:lean/lake-manifest.json"
+      ]
+    },
+    {
+      "id": "layer:paper",
+      "name": "Paper LaTeX",
+      "description": "Bài báo LaTeX trình bày động cơ, kết quả thực nghiệm và bảng benchmark của mô hình AdS₃/CFT₂ Neuralese.",
+      "nodeIds": [
+        "file:paper/main_ads_cft_neuralese.tex"
+      ]
+    },
+    {
+      "id": "layer:project-metadata",
+      "name": "Tài liệu & metadata dự án",
+      "description": "README tổng quan cùng metadata workspace và trích dẫn (Cargo.toml, CITATION.cff, Zenodo, CodeMeta) điều phối và định danh toàn bộ dự án.",
+      "nodeIds": [
+        "document:README.md",
+        "config:Cargo.toml",
+        "file:CITATION.cff",
+        "config:.zenodo.json",
+        "config:codemeta.json"
+      ]
+    },
+    {
+      "id": "layer:ci-cd",
+      "name": "CI/CD",
+      "description": "Hai GitHub Actions workflow: cổng kiểm thử/telemetry xác định trên mỗi push và PR, cùng pipeline phát hành ma trận binary đa nền tảng kèm PDF paper và WASM.",
+      "nodeIds": [
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/release_matrix_and_pdf.yml"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Tổng quan dự án AdS₃/CFT₂",
+      "description": "Bắt đầu với README để nắm mục tiêu của ads-cft-neuralese: một studio mô hình hóa hình thức bằng Rust không phụ thuộc crate ngoài, mô phỏng bulk hyperbolic Poincaré (AdS₃), entanglement entropy theo công thức Ryu–Takayanagi và mạng tensor MERA. Tài liệu cũng nêu trạng thái bằng chứng Baseline 2026, liên kết tới studio WASM, paper PDF, phần giải thích tiếng Việt và giấy phép MIT, tạo bản đồ định hướng cho toàn bộ tour.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Workspace Cargo và ràng buộc zero-dependency",
+      "description": "Manifest workspace khai báo hai crate thành viên là thư viện adscft-core và binary adscft-cli, kèm profile release tối ưu với opt-level 3, LTO toàn cục và codegen-units 1. Điểm then chốt là manifest của adscft-core có phần [dependencies] hoàn toàn trống, còn adscft-cli chỉ phụ thuộc nội bộ vào adscft-core qua đường dẫn ../adscft-core — đây là bằng chứng cấu trúc cho cam kết không dùng crate Rust bên ngoài.",
+      "nodeIds": [
+        "config:Cargo.toml",
+        "config:crates/adscft-core/Cargo.toml",
+        "config:crates/adscft-cli/Cargo.toml"
+      ],
+      "languageLesson": "Cargo workspace dùng một Cargo.toml gốc với mục [workspace] để quản lý nhiều crate thành viên dùng chung file Cargo.lock. Profile release có thể bật LTO (link-time optimization) và codegen-units = 1 để tăng hiệu năng chạy đổi lấy thời gian biên dịch lâu hơn."
+    },
+    {
+      "order": 3,
+      "title": "Cửa vào thư viện lõi adscft-core",
+      "description": "lib.rs là crate root của adscft-core, chỉ khai báo hai module công khai hyperbolic_ryu_takayanagi và mera_holography để tạo bề mặt API gọn gàng cho toàn thư viện. Đây là điểm bắt đầu nên đọc trước khi đi sâu vào từng module, vì mọi thứ CLI và kiểm thử gọi tới đều đi qua hai module này.",
+      "nodeIds": [
+        "file:crates/adscft-core/src/lib.rs"
+      ],
+      "languageLesson": "Trong Rust, mod hypers; trong lib.rs khai báo module con; từ khóa pub quyết định API công khai. Tệp lib.rs đóng vai trò barrel, gom các module lại thành một public API duy nhất cho crate."
+    },
+    {
+      "order": 4,
+      "title": "Bulk hyperbolic Poincaré và Ryu–Takayanagi",
+      "description": "Module này hiện thực bulk hyperbolic Poincaré đĩa (AdS₃) bằng kiểu số phức tùy chỉnh C2, rồi kiểm chứng bất biến đẳng cự PSU(1,1), tích phân độ dài trắc địa Ryu–Takayanagi và so khớp với công thức Calabrese–Cardy. Nó cũng xác nhận strong subadditivity và mutual information — những đối tượng mà mọi tầng telemetry và kiểm chứng phía sau sẽ dựa vào. Đây là một trong hai node có fan-in cao nhất đồ thị (8 cạnh đi vào).",
+      "nodeIds": [
+        "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs"
+      ],
+      "languageLesson": "Rust cho phép định nghĩa struct C2 và cài đặt các phép toán số phức qua impl; nếu không dùng crate num, việc tự hiện thực cộng, trừ, nhân, chia, liên hợp và mô-đun giúp giữ đúng ràng buộc zero-dependency."
+    },
+    {
+      "order": 5,
+      "title": "Mạng tensor MERA 64→4",
+      "description": "Tiếp nối phần hình học biên ở bước trước, mera_holography.rs hiện thực mạng tensor MERA đơn nhất/đẳng cự rút gọn 64 site UV xuống 4 nút IR bằng các Givens disentangler và coarsener Haar. Module kiểm chứng tính đơn nhất/đẳng cự, khả năng tái dựng biên chính xác khi giữ đủ 60 hệ số chi tiết, và ước lượng cắt causal cone. Cùng với module Ryu–Takayanagi, đây là trụ cột thứ hai của lõi adscft-core.",
+      "nodeIds": [
+        "file:crates/adscft-core/src/mera_holography.rs"
+      ],
+      "languageLesson": "MERA (Multi-scale Entanglement Renormalization Ansatz) là mạng tensor phân cấp; ở đây các phép biến đổi unita/đẳng cự được tham số hóa bằng góc Givens và phép coarsening kiểu Haar, phản ánh cấu trúc nhân quả (causal cone) của entanglement."
+    },
+    {
+      "order": 6,
+      "title": "Entry point CLI và kiểm chứng telemetry",
+      "description": "main.rs là entry point của binary adscft-cli: nó gọi run_ryu_takayanagi_suite và run_mera_holographic_decomposition từ adscft-core, định dạng toàn bộ kết quả thành chuỗi JSON telemetry rồi ghi ra <out_dir>/adscft_telemetry.json (mặc định thư mục artifacts) và in ra stdout. Đây là nơi kết nối hai module lõi vừa học thành một lần chạy kiểm chứng xác định.",
+      "nodeIds": [
+        "file:crates/adscft-cli/src/main.rs"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Artifact telemetry và banner PNG",
+      "description": "Tệp adscft_telemetry.json là telemetry đã commit mà CLI sinh ra: runtime_ms = 0.83 cùng các số đo AdS₃/CFT₂ (c = 6.00, ε = 1e-4, sai số đẳng cự PSU(1,1) 1e-15, lệch RT so với Calabrese–Cardy 1.3658e-4, biên strong subadditivity +0.610783) và MERA (64 site UV → 4 nút IR, 60 hệ số chi tiết, nén lưu trữ 1.0×). Script Python render_adscft_telemetry.py đọc artifact này để vẽ banner PNG 1360×580 bằng Pillow, đặt đĩa Poincaré cạnh bốn thẻ số liệu. Cặp tệp này cho thấy dữ liệu đầu ra được kiểm soát và trình bày nhất quán ra sao.",
+      "nodeIds": [
+        "config:artifacts/adscft_telemetry.json",
+        "file:scripts/render_adscft_telemetry.py"
+      ],
+      "languageLesson": "Script Python ở đây chạy theo script-scope (không định nghĩa hàm), đọc JSON rồi dùng Pillow vẽ ảnh; tách dữ liệu đo (JSON đã commit) khỏi phần trình bày (script vẽ) giúp tái tạo banner từ telemetry tin cậy."
+    },
+    {
+      "order": 8,
+      "title": "Kiểm thử chống drift phạm vi claim",
+      "description": "Integration test claim_scope.rs đọc artifacts/adscft_telemetry.json đã commit và khẳng định telemetry phải chứa đúng các con số MERA (16.00, 60, 64, 1.00), đồng thời không được chứa kv_cache_compression_x hay area_law_compression_ratio_x. Đây là cổng bảo vệ phạm vi claim: nó ngăn tài liệu hoặc số đo bị diễn giải sai thành nén KV-cache hay area-law. Bước này cũng là cầu nối tự nhiên sang tầng kiểm chứng và CI.",
+      "nodeIds": [
+        "file:crates/adscft-core/tests/claim_scope.rs"
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Kernel WASM SIMD128 và binary .wasm",
+      "description": "adscft_kernels.c là kernel C freestanding cho wasm32 SIMD128, gồm fast_ln và fast_sqrt hỗ trợ wasm_poincare_dist tính khoảng cách hyperbolic chính xác arccosh(1 + 2|u−v|²/((1−|u|²)(1−|v|²))), cùng wasm_mera_haar_coarsen gộp cặp UV thành nút thô theo hệ số 1/√2. docs/adscft_kernels.wasm là binary WebAssembly 1.630 byte do clang/LLVM biên dịch từ tệp C này, export wasm_poincare_dist và wasm_mera_haar_coarsen để trang web tải trực tiếp. Đây là bằng chứng cho thấy phần trình diễn trên trình duyệt chạy trên binary thật, không phải stub.",
+      "nodeIds": [
+        "file:wasm/adscft_kernels.c",
+        "file:docs/adscft_kernels.wasm"
+      ],
+      "languageLesson": "C freestanding cho WASM không dùng thư viện chuẩn libc/libm, nên các hàm toán như log và căn bậc hai phải tự viết; SIMD128 mở rộng tập lệnh wasm32 giúp tính toán song song theo lane."
+    },
+    {
+      "order": 10,
+      "title": "Studio web và trang giải thích song ngữ",
+      "description": "docs/index.html là trang studio GitHub Pages: nó fetch và instantiate docs/adscft_kernels.wasm, gọi wasm_poincare_dist để lấy khoảng cách hyperbolic mẫu, vẽ đĩa Poincaré lõm với cung geodesic xấp xỉ và in log chứa S_RT, SSA cùng số liệu MERA. docs/explained.html bổ sung trang giải thích song ngữ EN/VI gồm 10 mục về đĩa Poincaré, PSU(1,1), Ryu–Takayanagi/Calabrese–Cardy, strong subadditivity và MERA 64 = 4 + 60, kèm số đo tái lập bằng NumPy và phần nêu thẳng giới hạn của mô hình. Hai trang này là điểm giao thoa giữa kernel WASM và kiến thức vật lý của dự án.",
+      "nodeIds": [
+        "file:docs/index.html",
+        "file:docs/explained.html"
+      ]
+    },
+    {
+      "order": 11,
+      "title": "Chứng minh hình thức bằng Lean 4",
+      "description": "Thư mục lean/ chứa mô hình chứng minh hình thức: Basic.lean cung cấp các bổ đề đại số số hữu tỉ (tính dương, bình phương không âm, phép chia dương), còn AdSCFT.lean định nghĩa boost Lorentz hữu tỉ, dạng toàn phương hyperboloid Q(t,x,y) = t² − x² − y², ma trận Givens 2×2 và chứng minh bảo toàn Q/Mink, trực giao GᵀG = I, tái tạo biên cùng tỉ lệ nén MERA 64/4 = 16. NeuraleseVerify.lean là module gốc re-export hai module con, còn lean/README.md và lakefile.toml hướng dẫn build bằng lake và nêu phạm vi giới hạn của mô hình đại số.",
+      "nodeIds": [
+        "document:lean/README.md",
+        "file:lean/NeuraleseVerify.lean",
+        "file:lean/NeuraleseVerify/Basic.lean",
+        "file:lean/NeuraleseVerify/AdSCFT.lean",
+        "config:lean/lakefile.toml"
+      ],
+      "languageLesson": "Lean 4 là trợ lý chứng minh hình thức: định lý được viết như kiểu dữ liệu và chứng minh là thuật ngữ kiểm tra bởi kernel. Lake là hệ thống build của Lean, tương tự Cargo, với lakefile.toml khai báo gói và target thư viện."
+    },
+    {
+      "order": 12,
+      "title": "Paper LaTeX và metadata trích dẫn",
+      "description": "Paper main_ads_cft_neuralese.tex tóm tắt động cơ (KV-cache của Transformer phẳng và bậc hai) cùng các kết quả chính: đẳng cự PSU(1,1) < 1e-13, lệch RT/Calabrese–Cardy < 1e-3 tại ε = 1e-4, SSA > 0.50, isometry MERA < 1e-14, kèm hình assets/adscft_telemetry.png và bảng benchmark xác nhận 0 crate Rust bên ngoài, nén lưu trữ 1.0×. Bộ metadata CITATION.cff, .zenodo.json và codemeta.json bao quanh paper và mã nguồn để định danh phiên bản, giấy phép MIT, DOI Zenodo cùng thông tin trích dẫn. Chúng tạo thành một cụm liên kết chặt trong đồ thị tri thức của dự án.",
+      "nodeIds": [
+        "file:paper/main_ads_cft_neuralese.tex",
+        "file:CITATION.cff",
+        "config:.zenodo.json",
+        "config:codemeta.json"
+      ],
+      "languageLesson": "LaTeX tách nội dung khỏi trình bày bằng môi trường và lệnh đánh dấu; các tệp metadata như CITATION.cff và CodeMeta dùng định dạng chuẩn hóa để công cụ trích dẫn và kho lưu trữ đọc tự động."
+    },
+    {
+      "order": 13,
+      "title": "CI/CD kiểm thử và phát hành đa nền tảng",
+      "description": "Workflow ci.yml chạy kiểm thử Rust zero-dependency, xác minh CLI telemetry xác định (verify-all) và cổng chống drift dữ liệu telemetry đã commit trên mọi push vào main và pull request. Workflow release_matrix_and_pdf.yml biên dịch paper LaTeX bằng Tectonic, đóng gói PDF và WASM SIMD kernel làm artifact, đồng thời build ma trận binary native adscft-cli cho Linux, macOS ARM64 và Windows rồi đính kèm vào GitHub Release. Hai pipeline khép lại vòng đời kỹ thuật: từ mã nguồn và telemetry tới paper và bản phát hành.",
+      "nodeIds": [
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/release_matrix_and_pdf.yml"
+      ],
+      "languageLesson": "GitHub Actions tổ chức workflow theo trigger (on: push, pull_request), các job chạy song song trên runner khác nhau và steps chạy tuần tự; ma trận build (matrix) cho phép tạo binary cho nhiều hệ điều hành và kiến trúc từ một định nghĩa duy nhất."
+    }
+  ]
+}

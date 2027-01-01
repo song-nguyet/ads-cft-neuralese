@@ -1,0 +1,1103 @@
+{
+  "version": 1,
+  "generatedAt": "2027-01-01T03:19:08Z",
+  "files": {
+    "README.md": {
+      "overview": "README là điểm khởi đầu của tour, giới thiệu ads-cft-neuralese như một studio mô hình hóa hình thức (formal-model studio) bằng Rust không phụ thuộc crate ngoài, mô phỏng bulk hyperbolic Poincaré (AdS₃), entanglement entropy Ryu–Takayanagi và mạng tensor MERA. Nội dung gồm liên kết tới trang giải thích song ngữ, DOI Zenodo, badge CI/WASM/release, ảnh telemetry đã kiểm chứng, tuyên bố phạm vi bằng chứng Baseline 2026 và phần tóm tắt tiếng Việt cùng giấy phép MIT. Đây là bản đồ định hướng cho toàn bộ 13 bước của tour.",
+      "sections": [
+        {
+          "title": "Tiêu đề, liên kết giải thích và DOI",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Phần đầu nêu tên dự án và liên kết tới trang giải thích khoa học song ngữ EN/VI, đồng thời ghi DOI Zenodo `10.5281/zenodo.25467782` cho phiên bản record `1.0.0`. Các liên kết này xác định tài nguyên công khai đi kèm mã nguồn, giúp người đọc đối chiếu kết quả với bản lưu trữ chính thức.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Badge trạng thái và ảnh telemetry",
+          "lineRange": [
+            7,
+            22
+          ],
+          "explanation": "Khối badge (CI, Live Studio WASM SIMD128, release đa nền tảng, zero external crates) và ảnh `assets/adscft_telemetry.png` tóm tắt trạng thái kiểm chứng của dự án ngay trên trang chủ. Các nút liên kết nhanh dẫn tới studio web chạy WASM, bản PDF paper và hệ sinh thái `@song-nguyet` — cho thấy đây là dự án có artifact và bản phát hành đi kèm, không chỉ là mã nguồn.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Phạm vi khoa học, tiếng Việt và giấy phép",
+          "lineRange": [
+            24,
+            32
+          ],
+          "explanation": "Đoạn này nêu rõ mô hình: agent token nằm trên biên CFT₂ của bulk AdS₃, dùng Ryu–Takayanagi và MERA Givens + Haar, với tỉ lệ bulk-IR `16×` nhưng nén lưu trữ thực tế `1.0×` vì vẫn giữ `60` hệ số chi tiết — và nhấn mạnh đây không phải bộ nén KV-cache. Mục bằng chứng Baseline 2026 ghi nhận 0 bản tái lập độc lập bên ngoài, khung định vị đây là studio mô hình hình thức trên hệ tổng hợp. Phần tiếng Việt tóm tắt các kết quả chính (`PSU(1,1) < 1e-13`, strong subadditivity, `64 -> 4`) và giấy phép MIT kết thúc tệp.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "Cargo.toml": {
+      "overview": "Manifest workspace gốc của dự án, khai báo hai crate thành viên `adscft-core` và `adscft-cli` dùng chung một `Cargo.lock`, cùng profile release được tối ưu mạnh. Đây là bước 2 của tour, nơi thiết lập bối cảnh workspace trước khi kiểm tra ràng buộc zero-dependency ở từng crate.",
+      "sections": [
+        {
+          "title": "Khai báo workspace và thành viên",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Mục `[workspace]` với `resolver = \"2\"` gom hai crate `crates/adscft-core` và `crates/adscft-cli` vào chung workspace. Nhờ đó Cargo giải quyết phụ thuộc và khoá phiên bản thống nhất giữa thư viện lõi và binary CLI.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Profile release tối ưu",
+          "lineRange": [
+            8,
+            11
+          ],
+          "explanation": "Profile release bật `opt-level = 3`, `lto = true` (link-time optimization toàn cục) và `codegen-units = 1` để tối ưu hiệu năng chạy, đổi lại thời gian biên dịch lâu hơn. Cấu hình này phù hợp với một binary tính toán số nhỏ, nơi chất lượng tối ưu quan trọng hơn tốc độ build.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/adscft-core/Cargo.toml": {
+      "overview": "Manifest của thư viện lõi `adscft-core`, phiên bản 1.0.0, edition 2021, giấy phép MIT. Điểm được tour nhấn mạnh là phần `[dependencies]` hoàn toàn trống, bằng chứng cấu trúc cho cam kết không dùng crate Rust bên ngoài.",
+      "sections": [
+        {
+          "title": "Metadata crate và dependencies trống",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Phần `[package]` khai báo tên, phiên bản, edition, giấy phép và mô tả dài về các mô hình AdS/CFT mà thư viện hiện thực. Mục `[dependencies]` để trống có chủ ý: mọi toán học (số phức `C2`, phép biến đổi Givens/Haar) đều được tự cài đặt bằng Rust thuần, nên chỉ cần thư viện chuẩn `std`.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/adscft-cli/Cargo.toml": {
+      "overview": "Manifest của binary `adscft-cli`, phụ thuộc duy nhất vào crate nội bộ `adscft-core` qua đường dẫn tương đối. Đây là bằng chứng cho thấy binary CLI cũng không kéo thêm crate ngoài nào vào cây phụ thuộc.",
+      "sections": [
+        {
+          "title": "Phụ thuộc nội bộ vào adscft-core",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Crate khai báo metadata giống thư viện lõi và chỉ có một dependency là `adscft-core = { path = \"../adscft-core\" }`. Phụ thuộc đường dẫn này nối binary với module hình học/MERA trong cùng workspace mà không cần registry bên ngoài.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/adscft-core/src/lib.rs": {
+      "overview": "Crate root của `adscft-core`, chỉ gồm hai dòng khai báo module công khai `hyperbolic_ryu_takayanagi` và `mera_holography`. Tệp này đóng vai trò barrel đơn giản, định nghĩa bề mặt API duy nhất cho thư viện ở bước 3 của tour.",
+      "sections": [
+        {
+          "title": "Hai module công khai của crate",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Từ khóa `pub mod` công khai hai module con: một cho hình học hyperbolic Poincaré và Ryu–Takayanagi, một cho mạng tensor MERA. Mọi lời gọi từ CLI và kiểm thử đều đi qua hai module này (`adscft_core::hyperbolic_ryu_takayanagi` và `adscft_core::mera_holography`), giữ API gọn và không có module riêng tư.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs": {
+      "overview": "Module hiện thực bulk hyperbolic Poincaré trong đĩa đơn vị (AdS₃) bằng kiểu số phức tự viết `C2`, rồi kiểm chứng các tính chất vật lý chính: bất biến đẳng cự PSU(1,1), tích phân độ dài trắc địa Ryu–Takayanagi so với công thức Calabrese–Cardy, strong subadditivity và mutual information. Đây là một trong hai trụ cột của lõi `adscft-core` (bước 4 của tour), và mọi báo cáo telemetry đều lấy số liệu từ hàm `run_ryu_takayanagi_suite`.",
+      "sections": [
+        {
+          "title": "Tài liệu module và import",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "Doc-comment đầu tệp giải thích mô hình: bulk AdS₃ với biên CFT₂ mang các agent token, cùng ba nhiệm vụ kiểm chứng — bất biến đẳng cự `< 1e-13`, khớp công thức Ryu–Takayanagi/Calabrese–Cardy `< 1e-6`, và strong subadditivity. Tệp chỉ import hằng số `PI` từ `std`, phản ánh ràng buộc zero-dependency.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Kiểu số phức C2 và số học cơ bản",
+          "lineRange": [
+            16,
+            48
+          ],
+          "explanation": "`C2` lưu số phức dưới dạng hai trường `f64` công khai và cài đặt tay các phép toán cộng, trừ, nhân, liên hợp, chia, `abs_sq` và `abs`. Vì không dùng crate `num`, phép nhân/chia viết trực tiếp theo công thức đại số; `C2` derive `Copy` để truyền theo giá trị tiện lợi. Chú ý `div` không kiểm tra mẫu số bằng 0 — an toàn nhờ các điểm luôn nằm trong đĩa đơn vị mở.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Khoảng cách hyperbolic Poincaré",
+          "lineRange": [
+            50,
+            57
+          ],
+          "explanation": "`poincare_distance` cài đặt đúng công thức `arccosh(1 + 2|u−v|² / ((1−|u|²)(1−|v|²)))` của metric Poincaré. Mẫu số được chặn dưới bởi `.max(1e-18)` để tránh chia cho 0 khi điểm tiến sát biên; đây là chi tiết số học quan trọng vì các điểm cutoff UV nằm rất gần `|z| = 1`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Đẳng cự PSU(1,1)",
+          "lineRange": [
+            59,
+            66
+          ],
+          "explanation": "`psu11_isometry` áp dụng biến đổi Möbius bảo giác bảo toàn hướng `T(z) = e^{iφ} (z − a) / (1 − conj(a) z)` với `|a| < 1`. Hàm dựng tử số, mẫu số bằng các phép toán `C2` rồi nhân với pha quay `e^{iφ}`; đây là đối tượng mà bước kiểm chứng bất biến khoảng cách sẽ tác động lên.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Tích phân trắc địa Ryu–Takayanagi",
+          "lineRange": [
+            68,
+            95
+          ],
+          "explanation": "Hàm dựng hai điểm biên tại góc `±θ/2` với bán kính `r = 1 − ε`, rồi đưa điểm thứ hai về trục thực bằng một đẳng cự PSU(1,1) để trắc địa trở thành đoạn thẳng từ `0` đến `r_end`. Thay vì chia đều theo bán kính, tác giả dùng lưới phi đều theo hàm mũ `1 − r = exp(frac · ln(δ_end))` để phân giải cổ họng AdS sát biên, rồi cộng tích phân `∫ 2 dr / (1 − r²)` theo điểm giữa. Cách đổi biến này tránh mất độ chính xác khi `ε` nhỏ, đạt sai số cỡ `1e-4` với chỉ 4000 bước.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Công thức Calabrese–Cardy",
+          "lineRange": [
+            97,
+            102
+          ],
+          "explanation": "`calabrese_cardy_entropy` tính `S_RT(θ) = (c/3) ln((2/ε) sin(θ/2))`, chuẩn entanglement entropy của CFT₂ cho khoảng biên có độ rộng góc `θ`. Giá trị trong log được `.max(1.0)` để tránh log của số nhỏ hơn 1 khi `θ` tiến tới 0 hoặc `ε` lớn — một biện pháp phòng thủ số học đơn giản.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Cấu trúc báo cáo RyuTakayanagiReport",
+          "lineRange": [
+            104,
+            117
+          ],
+          "explanation": "Struct `RyuTakayanagiReport` gom toàn bộ đầu ra kiểm chứng: tham số `c` và `ε`, hai sai số lớn nhất (đẳng cự và RT so với CFT), bốn giá trị entropy `S_AB`, `S_BC`, `S_ABC`, `S_B`, margin và cờ strong subadditivity, cuối cùng là mutual information `I(A:C)`. Struct chỉ derive `Debug, Clone` và CLI đọc trực tiếp các trường này để định dạng JSON.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Hàm chạy toàn bộ bộ kiểm chứng",
+          "lineRange": [
+            119,
+            186
+          ],
+          "explanation": "`run_ryu_takayanagi_suite` chạy bốn bước với tham số cố định (`c = 6.0`, `ε = 1e-4`): (1) kiểm tra bất biến khoảng cách trên 4 điểm trong đĩa qua 6 cặp dưới đẳng cự `a = 0.42 − 0.31i`, `φ = 1.17`; (2) so sánh tích phân trắc địa với Calabrese–Cardy tại 8 góc `kπ/9`; (3) tính margin SSA cho ba khoảng liền kề `θ_a + θ_b + θ_c`; (4) ước lượng mutual information với `S(A∪C)` lấy theo nhánh connected `s_abc + s_b`, chặn dưới 0. Lưu ý bước 4 chỉ dùng công thức đóng chứ không tính lại RT cho khoảng rời rạc, và hàm không random dù chú thích nói \"random bulk pairs\" — mọi điểm đều cố định để telemetry tái lập được.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Unit test khẳng định ngưỡng",
+          "lineRange": [
+            188,
+            208
+          ],
+          "explanation": "Unit test gọi bộ kiểm chứng và khẳng định bốn điều kiện: sai số đẳng cự `< 1e-13`, sai số RT so với CFT `< 2e-3`, strong subadditivity được thoả và margin `> 0.5`. Các ngưỡng này khớp với tuyên bố trong README/paper và tạo lưới an toàn nếu ai đó thay đổi công thức hoặc lưới tích phân.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "crates/adscft-core/src/mera_holography.rs": {
+      "overview": "Module hiện thực mạng tensor MERA đơn nhất/đẳng cự rút gọn trạng thái biên 64 site xuống 4 nút IR qua 4 tầng, dùng các Givens disentangler và cặp coarsening Haar. Nó kiểm chứng độ đơn nhất của Givens, khả năng tái dựng chính xác trạng thái UV khi giữ đủ 60 hệ số chi tiết, và ghi lại số lát cắt causal cone mỗi tầng. Đây là trụ cột thứ hai của `adscft-core` ở bước 5 của tour.",
+      "sections": [
+        {
+          "title": "Tài liệu module và MeraReport",
+          "lineRange": [
+            1,
+            25
+          ],
+          "explanation": "Doc-comment mô tả cấu trúc 4 tầng từ `N = 64` token UV xuống `N_bulk = 4` nút IR, cùng ba tuyên bố được chứng nhận: unitarity `< 1e-13`, tái dựng biên `< 1e-14` chỉ khi giữ đủ chi tiết, và causal-cone cuts. `MeraReport` chứa kích thước UV/IR, độ sâu, sai số unitarity và tái dựng, các tỉ lệ `16×` (shape) và `1.0×` (storage), số hệ số chi tiết/tổng và vector cuts mỗi tầng.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Givens disentangler và adjoint",
+          "lineRange": [
+            27,
+            44
+          ],
+          "explanation": "`apply_givens_disentangler` xoay từng cặp kề nhau `(x0, x1)` bằng ma trận trực giao 2×2 với góc `θ`, với tham số `shift` cho phép lệch cặp theo modulo `n` (trong bộ kiểm chứng dùng `shift = 1` để xoay so le). `apply_givens_adjoint` chỉ gọi lại hàm trên với `-θ`, dựa trên tính chất ma trận Givens thực là trực giao nên nghịch đảo bằng chuyển vị. Đây là cách cài đặt không cần lưu ma trận, tiết kiệm bộ nhớ và đảo chiều chính xác.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Bộ kiểm chứng MERA: khởi tạo và kiểm unitarity",
+          "lineRange": [
+            46,
+            71
+          ],
+          "explanation": "Hàm cố định `n_uv = 64`, `depth = 4` và bốn góc `[0.62, -0.41, 0.78, -0.35]`. Trước khi biến đổi, nó kiểm tra trực tiếp tính trực giao của ma trận Givens (tích vô hướng các cột bằng delta) và chuẩn của vector Haar `(1/√2, 1/√2)` với sai số lớn nhất lưu vào `max_iso_err`. Đây là kiểm tra trên chính hệ số tham số, không phải trên tensor đầy đủ.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Khởi tạo trạng thái biên UV",
+          "lineRange": [
+            73,
+            82
+          ],
+          "explanation": "Trạng thái `psi_uv` gồm 64 site được dựng từ tổ hợp ba hài bậc 1, 2, 3 trên vòng tròn (`cos x`, `sin 2x`, `cos 3x`) với biên độ `0.92`, `0.45`, `0.25`, sau đó chuẩn hoá về norm 1. Cấu trúc đa thang này mô phỏng một trạng thái CFT có tương quan dài, phù hợp để MERA tách thành các hệ số thô và chi tiết.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Lan truyền thuận UV sang IR",
+          "lineRange": [
+            84,
+            103
+          ],
+          "explanation": "Mỗi tầng áp Givens với `shift = 1`, rồi gộp từng cặp thành hệ số thô `(x0 + x1)/√2` và hệ số chi tiết `(x0 − x1)/√2` (biến đổi Haar), lưu chi tiết vào `details` và kích thước bậc tiếp theo. Sau 4 tầng, `cur` còn 4 phần tử IR và tổng chi tiết là `32 + 16 + 8 + 4 = 60`. Vector `cuts` ghi `ceil(log2(half)) + 2` mỗi tầng như ước lượng số lát cắt causal cone.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Tái dựng ngược IR về UV",
+          "lineRange": [
+            105,
+            124
+          ],
+          "explanation": "Vòng lặp ngược (`(0..depth).rev()`) dùng lại từng mảng chi tiết đã lưu để tái tạo cặp `(coarse + detail)/√2` và `(coarse − detail)/√2`, rồi áp `apply_givens_adjoint` để hoàn tác phép xoay. Sai số tái dựng là norm L2 giữa `uv` gốc và `recon`. Chính vì giữ toàn bộ 60 hệ số chi tiết nên sai số ở mức máy (`~1e-15`), và đây là lý do tài liệu nhấn mạnh tỉ lệ `16×` chỉ là tỉ lệ kích thước shape, không phải nén lưu trữ.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Lắp báo cáo MeraReport",
+          "lineRange": [
+            126,
+            140
+          ],
+          "explanation": "Hàm đếm tổng số hệ số chi tiết, cộng thêm 4 hệ số IR để được tổng 64, rồi tính `mera_bulk_ir_ratio_x = 64/4 = 16` và `mera_storage_compression_x = 64/64 = 1.0`. Việc tách riêng hai tỉ lệ này là điểm thiết kế cốt lõi để tránh diễn giải sai thành nén dữ liệu.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Alias tương thích và unit test",
+          "lineRange": [
+            142,
+            164
+          ],
+          "explanation": "`run_mera_holographic_compression` chỉ là alias gọi lại hàm decomposition, giữ tương thích API cũ kèm chú thích cảnh báo không phải nén lossless `16×`. Unit test khẳng định 64 site UV, 4 nút IR, sai số unitarity `< 1e-14`, tái dựng `< 1e-13`, tỉ lệ `16.0`, 60 chi tiết, 64 tổng và nén lưu trữ `1.0`.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "crates/adscft-cli/src/main.rs": {
+      "overview": "Entry point của binary `adscft-cli`: gọi hai hàm kiểm chứng từ `adscft-core`, định dạng kết quả thành chuỗi JSON telemetry rồi ghi ra `<out_dir>/adscft_telemetry.json` (mặc định `artifacts`) và in ra stdout. Đây là bước 6 của tour, nơi nối hai module lõi thành một lần chạy xác định.",
+      "sections": [
+        {
+          "title": "Import và đường dẫn module lõi",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "CLI chỉ dùng thư viện chuẩn (`env`, `fs`, `PathBuf`, `Instant`) và import đúng hai hàm công khai qua các module của `adscft-core`. Không có crate phân tích JSON nào được dùng — chuỗi JSON sẽ được ghép thủ công.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Đo thời gian và chạy bộ kiểm chứng",
+          "lineRange": [
+            9,
+            15
+          ],
+          "explanation": "`run_verification` nhận thư mục đầu ra, tạo thư mục bằng `create_dir_all`, bấm giờ bằng `Instant::now()`, rồi gọi lần lượt `run_ryu_takayanagi_suite` và `run_mera_holographic_decomposition`. Thời gian trôi qua được đổi sang mili-giây dạng `f64` để đưa vào trường `runtime_ms`; do cả hai bộ kiểm chứng đều cố định tham số, kết quả số học là tất định, chỉ `runtime_ms` thay đổi.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Định dạng chuỗi JSON telemetry",
+          "lineRange": [
+            17,
+            39
+          ],
+          "explanation": "Khối `format!` dựng JSON với ba phần: `engine`, `runtime_ms` (2 chữ số thập phân), `ads3_cft2_ryu_takayanagi` và `mera_tensor_network`. Độ chính xác được chọn riêng cho từng trường (`{:.15}` cho sai số đẳng cự, `{:.16}` cho sai số MERA, `{:.8}` cho sai số RT) để telemetry đủ chữ số chứng minh các ngưỡng `< 1e-13`/`< 1e-14`. Lưu ý một số trường của struct không được xuất ra JSON, như `holographic_mutual_info_a_c` và `causal_cone_bond_cuts_per_layer` — định dạng này là nguồn sinh ra artifact đã commit.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Ghi tệp và in stdout",
+          "lineRange": [
+            41,
+            44
+          ],
+          "explanation": "Chuỗi báo cáo được ghi vào `adscft_telemetry.json` trong thư mục đầu ra, sau đó in ra stdout để pipeline CI có thể đọc trực tiếp. Lỗi I/O được chuyển thành `String` qua `map_err` để hàm trả về `Result<(), String>` đơn giản.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Hàm main và tham số thư mục",
+          "lineRange": [
+            46,
+            56
+          ],
+          "explanation": "`main` thu thập `env::args()` và lấy tham số thứ hai (vị trí index 2, sau tên chương trình và tên lệnh con) làm thư mục đầu ra, mặc định là `artifacts` — nên lệnh CLI có dạng `adscft-cli <tên-lệnh> [out_dir]`. Nếu `run_verification` lỗi, chương trình in `Error: ...` ra stderr và thoát với mã 1, giúp CI phát hiện thất bại.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "artifacts/adscft_telemetry.json": {
+      "overview": "Telemetry JSON đã commit, là kết quả của lần chạy CLI và là nguồn dữ liệu cho script vẽ banner, test chống drift và paper. Tệp ghi lại `runtime_ms = 0.83`, các số đo AdS₃/CFT₂ (`c = 6`, `ε = 1e-4`, sai số đẳng cự `1e-15`, lệch RT `1.3658e-4`, margin SSA `+0.610783`) và MERA (`64 -> 4`, 60 chi tiết, tổng 64, nén lưu trữ `1.0×`). Đây là bước 7 của tour.",
+      "sections": [
+        {
+          "title": "Định danh engine và thời gian chạy",
+          "lineRange": [
+            1,
+            3
+          ],
+          "explanation": "Hai trường đầu xác định engine `ADS-CFT-NEURALESE v1.0.0 ...` và `runtime_ms: 0.83`. `runtime_ms` là trường duy nhất mang tính thời gian thực thi, nên nếu chạy lại CLI con số này có thể đổi trong khi các số đo vật lý bên dưới vẫn cố định.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Khối số đo AdS₃/CFT₂ Ryu–Takayanagi",
+          "lineRange": [
+            4,
+            15
+          ],
+          "explanation": "Khối `ads3_cft2_ryu_takayanagi` chứa tham số `c = 6.00`, `ε = 0.000100`, sai số đẳng cự PSU(1,1) `1e-15` (dưới ngưỡng `1e-13`), lệch RT/Calabrese–Cardy `1.3658e-4`, bốn giá trị entropy `S_AB ≈ 18.3366`, `S_BC ≈ 18.6639`, `S_ABC ≈ 19.1900`, `S_B ≈ 17.1997`, margin strong subadditivity `+0.610783` và cờ `satisfied: true`. Có thể tự kiểm tra nhanh SSA: `S_AB + S_BC − S_ABC − S_B ≈ 0.6108`, khớp trường margin.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Khối số đo mạng tensor MERA",
+          "lineRange": [
+            16,
+            27
+          ],
+          "explanation": "Khối `mera_tensor_network` ghi 64 site UV rút xuống 4 nút IR qua 4 tầng, sai số unitarity `2e-16`, sai số tái dựng biên `8e-16`, tỉ lệ shape `16.00×`, 60 hệ số chi tiết trên tổng 64 hệ số và nén lưu trữ `1.00×`. Cặp `mera_bulk_ir_ratio_x` và `mera_storage_compression_x` được ghi tách bạch để người đọc không nhầm `16×` là tỉ lệ nén dữ liệu.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "scripts/render_adscft_telemetry.py": {
+      "overview": "Script Python chạy ở phạm vi script (không định nghĩa hàm), đọc `artifacts/adscft_telemetry.json` đã commit rồi dùng Pillow vẽ banner PNG 1360×580 gồm đĩa Poincaré với các cung trắc địa và bốn thẻ số liệu MERA/CFT. Đây là nửa trình bày của bước 7 trong tour, tách khỏi nửa dữ liệu để có thể tái tạo ảnh từ telemetry tin cậy.",
+      "sections": [
+        {
+          "title": "Import, nạp telemetry và khởi tạo ảnh",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "Script bật `from __future__ import annotations`, import `json`, `math`, `os` và các thành phần Pillow. `BASE` được suy ra từ vị trí tệp script (hai cấp cha) để đọc `artifacts/adscft_telemetry.json` bằng đường dẫn tuyệt đối tương đối theo repo, rồi tạo ảnh RGB nền tối 1360×580 và đối tượng `ImageDraw`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Font và dòng tiêu đề",
+          "lineRange": [
+            17,
+            32
+          ],
+          "explanation": "Ba font được nạp trực tiếp từ `/system/fonts` (`DroidSans-Bold`, `DroidSansMono`) — một giả định môi trường Android/Linux cụ thể, nên script có thể lỗi trên máy không có các tệp font này. Hai dòng tiêu đề in tên dự án và dòng phụ chèn `runtime_ms` từ JSON cùng các cam kết kiểm chứng chính.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Panel 1: đĩa Poincaré và trắc địa RT",
+          "lineRange": [
+            34,
+            55
+          ],
+          "explanation": "Khối này lấy hai nhánh `rt` và `mr` từ `DATA`, vẽ panel bo góc bên trái, đĩa Poincaré bán kính 168 và ba cung trắc địa xấp xỉ bằng 41 điểm với độ võng `sag` tỉ lệ `sin(πu)·sin(Δangle/2)` — đây chỉ là minh hoạ hình học, không phải tích phân trắc địa thật. Hai dòng chú thích in sai số đẳng cự, sai số RT/CFT và margin strong subadditivity có dấu `✓` lấy từ telemetry.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Panel 2: bốn thẻ số liệu MERA/CFT",
+          "lineRange": [
+            57,
+            71
+          ],
+          "explanation": "Panel bên phải vẽ tiêu đề MERA rồi lặp qua bốn tuple `cards` để vẽ các thẻ bo góc cách nhau 92 pixel: công thức Calabrese–Cardy với `c`, sai số unitarity, sai số tái dựng biên 64 site, và thẻ phạm vi lưu trữ MERA (`64 -> 4`, shape `16×`, 60 chi tiết, tổng 64, storage `1.0×`). Mọi con số đều đọc từ JSON, nên banner luôn phản ánh telemetry nguồn.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Lưu PNG vào assets",
+          "lineRange": [
+            73,
+            76
+          ],
+          "explanation": "Ảnh được ghi ra `assets/adscft_telemetry.png` với thư mục được tạo tự động nếu chưa có, dùng `optimize=True`, rồi in đường dẫn đã lưu. Đây chính là ảnh được README nhúng và paper tham chiếu.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "crates/adscft-core/tests/claim_scope.rs": {
+      "overview": "Integration test bảo vệ phạm vi tuyên bố (claim scope) bằng cách đọc telemetry đã commit và khẳng định các con số MERA cụ thể phải có mặt, đồng thời hai tên trường mang nghĩa nén KV-cache/area-law không được xuất hiện. Đây là bước 8 của tour, đóng vai trò cổng chống drift giữa dữ liệu, tài liệu và diễn giải.",
+      "sections": [
+        {
+          "title": "Đọc artifact telemetry đã commit",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Test dùng macro `env!(\"CARGO_MANIFEST_DIR\")` để định vị thư mục crate `adscft-core`, rồi nối `../../artifacts/adscft_telemetry.json` tới artifact ở gốc repo, và đọc toàn bộ nội dung thành chuỗi. Cách này không phụ thuộc thư mục làm việc khi chạy `cargo test`; `expect` đảm bảo nếu artifact bị xoá thì test thất bại rõ ràng.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Khẳng định số đo và cấm nhãn sai phạm vi",
+          "lineRange": [
+            9,
+            15
+          ],
+          "explanation": "Bốn assert dương khẳng định chuỗi JSON chứa đúng `mera_bulk_ir_ratio_x: 16.00`, 60 chi tiết, 64 tổng hệ số và `mera_storage_compression_x: 1.00` — tức khớp định dạng in của CLI. Hai assert phủ định cấm `kv_cache_compression_x` và `area_law_compression_ratio_x`, ngăn telemetry bị đổi tên hoặc diễn giải thành nén KV-cache hay area-law. Vì so khớp trên chuỗi thô, test cũng nhạy với thay đổi định dạng số (ví dụ `16.0` thay vì `16.00`).",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "wasm/adscft_kernels.c": {
+      "overview": "Kernel C freestanding biên dịch cho `wasm32` với SIMD128, cung cấp hàm khoảng cách hyperbolic Poincaré `wasm_poincare_dist` và một bước coarsening Haar cho MERA `wasm_mera_haar_coarsen`. Do không link libc/libm, tệp tự cài `fast_ln` và `fast_sqrt`; đây là nguồn của binary `docs/adscft_kernels.wasm` mà studio web tải trực tiếp (bước 9 của tour).",
+      "sections": [
+        {
+          "title": "Header và include SIMD128",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Dòng chú thích xác định mục tiêu freestanding LLVM wasm32 SIMD128, và tệp chỉ include `<wasm_simd128.h>` do clang cung cấp cho wasm. Không có include libc/libm nào, nên mọi hàm toán phải tự viết trong tệp.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Logarit xấp xỉ fast_ln",
+          "lineRange": [
+            4,
+            14
+          ],
+          "explanation": "`fast_ln` trả `-1e9` cho đầu vào không dương, rồi đưa `x` về khoảng `[0.5, 2]` bằng cách nhân/chia 2 và đếm số mũ `k`. Sau đó dùng chuỗi `2·atanh(y)` với `y = (x−1)/(x+1)` gồm các số hạng lẻ tới bậc 7 và cộng `k·ln 2`. Công thức này đủ chính xác cho mục đích trình diễn với chi phí thấp.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Căn bậc hai Newton fast_sqrt",
+          "lineRange": [
+            16,
+            21
+          ],
+          "explanation": "`fast_sqrt` trả 0 cho đầu vào không dương và chạy cố định 8 vòng lặp Newton `g = (g + x/g)/2` khởi tạo từ `g = x`. Số vòng lặp cố định giúp tránh vòng lặp phụ thuộc dữ liệu và đủ hội tụ cho miền giá trị của khoảng cách hyperbolic.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Khoảng cách hyperbolic wasm_poincare_dist",
+          "lineRange": [
+            23,
+            32
+          ],
+          "explanation": "Hàm export `wasm_poincare_dist` nhận tọa độ thực/ảo của hai điểm và tính `x = 1 + 2|u−v|² / ((1−|u|²)(1−|v|²) + 1e-18)`, rồi trả `arccosh(x) = ln(x + sqrt(x² − 1))` bằng `fast_ln` và `fast_sqrt`. Số hạng `1e-18` trong mẫu số là biện pháp chống chia 0 giống phía Rust; chú ý thuộc tính `export_name` giữ đúng tên hàm cho JavaScript gọi qua WebAssembly.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Coarsening Haar wasm_mera_haar_coarsen",
+          "lineRange": [
+            34,
+            41
+          ],
+          "explanation": "Hàm export thứ hai nhận con trỏ `uv` gồm `2 * n_half` phần tử và ghi `n_half` hệ số thô `(uv[2j] + uv[2j+1]) / √2` vào `coarse`, dùng hằng số `0.7071067811865475`. Chú thích nói tới SIMD128 `f64x2` nhưng thân vòng lặp là scalar thuần — trình biên dịch có thể tự vector hoá, còn bản thân mã nguồn không dùng intrinsic SIMD trực tiếp.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "docs/adscft_kernels.wasm": {
+      "overview": "Binary WebAssembly wasm32 (1.630 byte) được clang/LLVM biên dịch từ kernel C freestanding wasm/adscft_kernels.c, được docs/index.html fetch và instantiate trực tiếp. Module export hàm tính khoảng cách hyperbolic wasm_poincare_dist trên đĩa Poincaré cùng hàm gộp cặp Haar wasm_mera_haar_coarsen, kèm memory nội bộ và bảng hàm gián tiếp. Đây là bằng chứng cho thấy phần trình diễn trên trình duyệt chạy trên binary thật chứ không phải stub JavaScript, tương ứng với bước tour số 9.",
+      "sections": [
+        {
+          "title": "Binary WASM và các export",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Tệp là binary nhị phân (magic `\\0asm`, phiên bản 1), không đọc được như văn bản nên được phân tích bằng `file`, `xxd` và `strings`; `wc -l` đếm 6 dòng do ký tự xuống dòng ngẫu nhiên trong bytecode. Phần export (nhìn thấy trong chuỗi metadata) gồm `memory`, `wasm_poincare_dist` (tính `arccosh(1 + 2|u−v|²/((1−|u|²)(1−|v|²)))` từ bốn tọa độ thực) và `wasm_mera_haar_coarsen` (gộp từng cặp UV thành nút thô theo hệ số `1/√2`). Chuỗi sản xuất cho thấy LLVM/clang đã tạo binary và trình duyệt gọi trực tiếp các hàm này qua `instance.exports`. Lưu ý rằng tài liệu explained.html chỉ ra kernel dùng `fast_ln`/`fast_sqrt` xấp xỉ và không chứa intrinsic SIMD tường minh, nên binary này nên được xem là bản demo chạy thật chứ không phải bằng chứng độ chính xác cao.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "docs/index.html": {
+      "overview": "Trang studio GitHub Pages của dự án: tải và khởi tạo `adscft_kernels.wasm`, vẽ đĩa Poincaré với các vòng MERA và một đường geodesic xấp xỉ, rồi in bảng log chứa khoảng cách hyperbolic từ WASM, entropy Ryu–Takayanagi và số liệu MERA. Đây là điểm giao thoa giữa kernel WASM và kiến thức vật lý của dự án trong bước tour số 10, đồng thời chứa hai giá trị fallback hard-code sai được explained.html chỉ rõ.",
+      "sections": [
+        {
+          "title": "Head và metadata OG",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Phần `<head>` khai báo charset, viewport, các thẻ Open Graph/Twitter cho preview mạng xã hội và tiêu đề trang. Tiêu đề và mô tả nêu rõ định vị sản phẩm: Poincaré AdS₃/CFT₂, entropy Ryu–Takayanagi và phân tách MERA 64 → 4 IR + 60 hệ số chi tiết trên nền Rust zero-dependency và wasm32 SIMD128. Đây chỉ là lớp trình bày tĩnh, không ảnh hưởng tới logic tính toán.",
+          "tourOrder": 10
+        },
+        {
+          "title": "CSS giao diện studio",
+          "lineRange": [
+            12,
+            29
+          ],
+          "explanation": "Khối `<style>` định nghĩa bảng màu tối (nền `#050811`, panel `#0d1426`) bằng CSS custom properties, bố cục hero, grid hai cột co lại một cột dưới 760px, cùng style cho canvas và khung log `<pre>`. Cách tổ chức này giữ toàn bộ trang trong một tệp HTML duy nhất, không cần build hay tài nguyên CSS ngoài, phù hợp với GitHub Pages tĩnh.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Hero, nút điều khiển và bố cục",
+          "lineRange": [
+            30,
+            44
+          ],
+          "explanation": "Phần thân trang đặt tiêu đề, đoạn mô tả về Nonagon/Cửu Đỉnh và bốn nút hành động: hai nút gọi `drawPoincare(0.45)` và `drawPoincare(1.85)` để vẽ các góc khác nhau, một link tới GitHub Release và một link tới trang chủ. Bên dưới là grid gồm canvas `cv` (560×260) và khung log `pre#log`. Hai nút góc cho thấy tham số θ điều khiển cả độ cong của cung vẽ lẫn giá trị `S_RT` trong log.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Khởi tạo WebAssembly",
+          "lineRange": [
+            45,
+            54
+          ],
+          "explanation": "Script dùng một IIFE async để `fetch('adscft_kernels.wasm')`, gọi `WebAssembly.instantiate` với buffer nhận được và lưu `instance.exports` vào biến `wasmExports`. Khối `try/catch` rỗng cố ý nuốt lỗi để trang vẫn chạy được khi WASM không tải (dùng giá trị fallback), sau đó luôn gọi `drawPoincare(1.85)` để render trạng thái mặc định. Biến toàn cục `wasmExports` là cầu nối giữa phần khởi tạo bất đồng bộ và hàm vẽ đồng bộ.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Vẽ đĩa Poincaré và log kết quả",
+          "lineRange": [
+            56,
+            93
+          ],
+          "explanation": "`drawPoincare(theta)` xóa canvas, vẽ vòng biên bán kính 104px, ba vòng bulk MERA mờ dần ở tỉ lệ 0.72/0.46/0.22 và một đường 41 điểm xấp xỉ geodesic bằng hệ số võng `1 − 0.72·sin(πu)·sin(θ/2)` (không phải cung tròn trực giao thật). Log tính `sRT = 2·ln((2/ε)·sin(θ/2))` với `ε = 1e-4`, gọi `wasm_poincare_dist(0.42, -0.31, -0.55, 0.34)` nếu WASM đã sẵn sàng, còn không thì dùng hằng số fallback `2.385412`. Hai điểm đáng chú ý: giá trị fallback đúng phải là khoảng 2.695644, và dòng SSA in cứng biên `+2.13` trong khi telemetry tính được là `+0.610783` — đây là các con số minh họa hard-code, không phải kết quả tính từ kernel.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "docs/explained.html": {
+      "overview": "Trang giải thích song ngữ Anh/Việt gồm 10 mục về toàn ảnh AdS₃/CFT₂: đĩa Poincaré, đẳng cự PSU(1,1), Ryu–Takayanagi/Calabrese–Cardy, strong subadditivity, MERA 64 = 4 + 60 và nút thắt 4 nút. Trang cũng tái lập số đo bằng NumPy, chỉ ra các điểm yếu và sai lệch claim của repo, kết thúc bằng phán quyết trung thực. Đây là một nửa còn lại của bước tour số 10, bổ sung chiều sâu phê phán cho studio.",
+      "sections": [
+        {
+          "title": "Head và CSS hai cột",
+          "lineRange": [
+            1,
+            35
+          ],
+          "explanation": "Phần đầu khai báo metadata mô tả trang giải thích song ngữ và toàn bộ CSS: bảng màu tối, grid hai cột `.cols` (một cột dưới 820px), các khối `.plain` (giải thích dễ hiểu), `.warn` (cảnh báo), `.formula` (công thức) và bảng. CSS nhãn `.lang` phân biệt tiếng Anh (xanh) với tiếng Việt (vàng), tạo cấu trúc trình bày nhất quán cho từng mục.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Hero, liên kết và mục lục",
+          "lineRange": [
+            37,
+            57
+          ],
+          "explanation": "Hero giới thiệu mục tiêu trang bằng cả EN và VI, kèm link repo, DOI Zenodo, studio và trang chủ. Khối `.toc` liệt kê 10 mục song ngữ từ ý tưởng tổng quát tới phán quyết. Việc đặt mục lục ngay đầu trang giúp người đọc nắm được mạch lập luận: từ hình học nền tới các con số đo độc lập rồi tới đánh giá thẳng thắn.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Mục 1: Ý tưởng và những gì có trong hộp",
+          "lineRange": [
+            59,
+            66
+          ],
+          "explanation": "Mục này giải thích ẩn dụ holography bằng lời đơn giản rồi mô tả chính xác phạm vi cài đặt: lõi Rust zero-dependency hai module, kernel C→WASM và studio trình duyệt. Điểm cốt lõi là tuyên bố minh bạch rằng không có mã nhúng token hay vector tư duy thật, không attention, không KV cache, và hàm MERA không nhận đầu vào. Đây là khung kỷ luật claim cho toàn bộ tài liệu phía sau.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Mục 2: Đĩa Poincaré và công thức khoảng cách",
+          "lineRange": [
+            68,
+            79
+          ],
+          "explanation": "Phần này dẫn dắt trực giác về độ cong âm và đĩa Poincaré như bản đồ của mặt phẳng hyperbolic vô hạn, kèm công thức metric `ds² = 4|dz|²/(1−|z|²)²` và khoảng cách `d_ℍ(u,v) = arccosh(1 + 2|u−v|²/((1−|u|²)(1−|v|²)))`. Nó nêu biên `|z| = 1` là nơi CFT₂ sống và geodesic là cung tròn vuông góc với vành, rồi xác nhận mã cài đặt đúng công thức vì bản NumPy tái lập khớp từng chữ số.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Mục 3: Đẳng cự PSU(1,1) và stress test",
+          "lineRange": [
+            81,
+            100
+          ],
+          "explanation": "Mục này trình bày biến đổi Möbius `T(z) = e^{iφ}(z−a)/(1−āz)` như phép dời hình cứng trên đĩa. Repo chỉ kiểm tra 6 cặp điểm hard-code dưới một phép dời cố định (a = 0.42 − 0.31i, φ = 1.17) với sai số ~1.3×10⁻¹⁵; trang bổ sung stress test 20.000 cặp ngẫu nhiên theo dải bán kính, cho thấy độ trôi tăng từ 3.9×10⁻¹⁴ (r ≤ 0.9) lên 1.4×10⁻¹¹ (r ≤ 0.999) do giới hạn float64 gần vành. Kết luận là claim `< 10⁻¹³` đúng ở vùng trong và chỉ suy giảm gần biên.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Mục 4: Ryu–Takayanagi gặp Calabrese–Cardy",
+          "lineRange": [
+            102,
+            113
+          ],
+          "explanation": "Phần này giải thích entropy rối và công thức `S_RT(θ) = (c/3)·ln((2/ε)·sin(θ/2))` với `c = 6`, `ε = 10⁻⁴`. Nó mô tả đúng cách mã tích phân geodesic: áp Möbius đưa một đầu mút về tâm rồi cầu phương hướng kính trên lưới dồn mũ, chứ không tích phân dọc theo cung trong đĩa. Số đo độc lập cho sai lệch lớn nhất 1.37×10⁻⁴, khớp telemetry nhưng mâu thuẫn với docstring `< 10⁻⁶`; tác giả còn chỉ ra việc kẹp đối số logarit tại 1 khiến entropy trả về 0 cho θ rất nhỏ.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Mục 5: Strong subadditivity",
+          "lineRange": [
+            115,
+            124
+          ],
+          "explanation": "Mục này phát biểu bất đẳng thức `S(AB) + S(BC) ≥ S(ABC) + S(B)` và trình bày bộ ba duy nhất được mã kiểm tra (0.45, 0.55, 0.65) với biên `+0.610783`, tái lập khớp telemetry. Trang chỉ ra docstring và README nói quá thành 'mọi phân hoạch/liên minh' trong khi mã chỉ kiểm một bộ ba, nhưng khảo sát 200.000 bộ ba ngẫu nhiên cho thấy bất đẳng thức đúng cho hàm log-sin này. Nó cũng làm rõ không có agent hay ma trận mật độ nào trong mã, và mutual information toàn ảnh bằng 0 nhưng không được báo cáo.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Mục 6: MERA 64 = 4 + 60",
+          "lineRange": [
+            126,
+            137
+          ],
+          "explanation": "Phần này mô tả MERA như cỗ máy tái chuẩn hóa: mỗi lớp xoay Givens 2×2 với bốn góc cố định (0.62, −0.41, 0.78, −0.35) rồi tách Haar thành phần thô `(x₀+x₁)/√2` và chi tiết `(x₀−x₁)/√2`. Vì mọi bước trực giao, toàn bộ ma trận 64×64 trực giao (‖MᵀM−I‖_F ≈ 2.3×10⁻¹⁵) và tái tạo chính xác tới ~7×10⁻¹⁶ khi giữ đủ 64 hệ số, với lưu trữ 1.0×. Đồng thời trang nêu rõ đây không phải MERA tensor network đã huấn luyện: site là scalar (χ = 1), góc không được tối ưu, và causal-cone bond cuts chỉ là công thức.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Mục 7: Nút thắt 4 nút",
+          "lineRange": [
+            139,
+            154
+          ],
+          "explanation": "Mục này đặt câu hỏi ngược với tái tạo chính xác: nếu chỉ giữ 4 nút IR và bỏ 60 hệ số chi tiết thì còn bao nhiêu tín hiệu. Bảng đo cho thấy tín hiệu tổng hợp của repo giữ 30.6% năng lượng (cosine 0.553), đầu vào trơn ngẫu nhiên 18.1%, còn Gaussian ngẫu nhiên chỉ 6.2% ≈ 4/64 mức ngẫu nhiên. Đáng chú ý, Haar thuần (θ = 0) giữ tới 66.0%, nghĩa là các Givens disentangler chưa huấn luyện đang làm giảm khả năng dồn năng lượng — đây không phá claim lưu trữ 1.0× nhưng cho thấy bulk 4 nút hiện tóm tắt rất ít.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Mục 8–10: Studio WASM, điểm yếu và phán quyết",
+          "lineRange": [
+            156,
+            187
+          ],
+          "explanation": "Ba mục cuối và footer tổng kết phần phê phán: studio hard-code giá trị fallback `2.385412` (đúng là ~2.695644) và biên SSA `+2.13` (đúng là `+0.610783`), cung geodesic chỉ là đường võng xấp xỉ; kernel WASM dùng `fast_ln`/`fast_sqrt` xấp xỉ với sai số khoảng cách có thể tới 3.23 gần vành và không có intrinsic SIMD tường minh. Mục 9 liệt kê toàn bộ tham số hard-code và các trượt phạm vi claim, đồng thời ghi nhận điểm mạnh (zero crate, CI, sổ sách 1.0× minh bạch). Mục 10 kết luận đây là món đồ chơi mô hình hình thức đúng về toán nhưng chưa phải bằng chứng về bộ nhớ hay nén AI, và đề xuất hướng đi thực chất: nhận vector embedding thật, tối ưu/bỏ disentangler và công bố đường cong sai số cắt cụt.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "lean/README.md": {
+      "overview": "Tài liệu hướng dẫn thư mục `lean/`: mô hình Lean 4 kernel-only cho phần đại số của repo, cách build bằng Lake với Lean 4.39+, danh sách tên định lý chính và giới hạn phạm vi của mô hình. Đây là điểm vào của bước tour số 11 về chứng minh hình thức.",
+      "sections": [
+        {
+          "title": "Giới thiệu mô hình Lean 4",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "README xác định thư mục này là đóng góp mô hình Lean 4 'kernel-only' cho lõi đại số của repo và liên kết tới repo kiểm chứng gốc `neuralese-lean-verify`. Cách gọi 'kernel-only' nhấn mạnh rằng bằng chứng chỉ dựa trên kernel Lean, không dùng Mathlib hay axiom riêng.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Danh sách tệp Lean",
+          "lineRange": [
+            7,
+            9
+          ],
+          "explanation": "Hai tệp được liệt kê: `NeuraleseVerify/AdSCFT.lean` là mô hình chính và `NeuraleseVerify/Basic.lean` chứa các bổ trợ đại số số hữu tỉ dùng chung. Đây chính là hai module mà `NeuraleseVerify.lean` re-export.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Cách chạy và kiểm chứng axiom",
+          "lineRange": [
+            11,
+            21
+          ],
+          "explanation": "Hướng dẫn yêu cầu toolchain Lean 4.39+ và chạy `lake build` trong thư mục `lean`. Điểm kiểm chứng quan trọng: mô hình dùng `decide +kernel` cho số học hữu hạn/chính xác, không có `sorry`, không có axiom tùy chỉnh hay axiom native-evaluation; các axiom bắc cầu kỳ vọng chỉ là `propext`, `Classical.choice`, `Quot.sound` của Lean.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Tên định lý chính",
+          "lineRange": [
+            23,
+            24
+          ],
+          "explanation": "Dòng này liệt kê tám định lý then chốt: `boost_preserves_Q`, `boost_preserves_Mink`, `boost_identity_zero`, `g2_ext`, `givens_orthogonal`, `givens_preserves_norm`, `givens_reconstructs`, `mera_compression_ratio`. Đây là bản đồ nhanh để người đọc đối chiếu với hai tệp Lean.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Phạm vi mô hình",
+          "lineRange": [
+            26,
+            29
+          ],
+          "explanation": "Phần cuối giới hạn rõ: đây là mô hình đại số rút gọn, không phải chứng minh tương đương với toàn bộ cài đặt Rust/Python/JavaScript/WASM hay các claim benchmark thực nghiệm. Lưu ý này rất quan trọng để tránh diễn giải quá mức các định lý Lean thành bằng chứng đúng đắn cho toàn pipeline.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "lean/NeuraleseVerify.lean": {
+      "overview": "Module gốc của thư viện Lean `NeuraleseVerify`, chỉ import hai module con `Basic` và `AdSCFT`. Tệp giữ vai trò barrel re-export để `lake build` và các consumer thấy toàn bộ định lý qua một điểm vào duy nhất, khớp với bước tour số 11.",
+      "sections": [
+        {
+          "title": "Re-export hai module con",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Hai dòng `import NeuraleseVerify.Basic` và `import NeuraleseVerify.AdSCFT` nạp phần đại số số hữu tỉ dùng chung rồi tới mô hình AdSCFT. Vì `AdSCFT.lean` cũng tự import `Basic`, dòng đầu giúp module gốc xác nhận thứ tự phụ thuộc và đảm bảo mọi định lý trong namespace `Neuralese` và `Neuralese.AdSCFT` đều có mặt khi build target `NeuraleseVerify`.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "lean/NeuraleseVerify/Basic.lean": {
+      "overview": "Các bổ trợ đại số trên `Rat` dùng chung cho mô hình Lean: số hữu tỉ dương, bình phương không âm, phép chia và hiệu dương. Tệp cố ý không dùng Mathlib hay số thực dấu phẩy động để mọi tính toán chính xác và kiểm được bởi kernel, tương ứng bước tour số 11.",
+      "sections": [
+        {
+          "title": "Import, docstring và namespace",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Tệp chỉ import `Std` rồi mở namespace `Neuralese` sau docstring `/-! ... -/`. Docstring nêu lý do thiết kế: mọi repo trong hệ sinh thái đều là số học, nên phần khung đại số được hình thức hóa trên `Rat` để mọi phép tính chính xác và kernel kiểm được mà không cần Mathlib hay dấu phẩy động.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Số 2 dương và khác 0",
+          "lineRange": [
+            13,
+            15
+          ],
+          "explanation": "`rat_two_pos` chứng minh `(0 : Rat) < 2` bằng `decide +kernel` vì đây là mệnh đề số học hữu hạn, còn `rat_two_ne_zero` chứng minh `2 ≠ 0` bằng tactic `grind`. Hai bổ đề nhỏ này là hằng số tiện dụng cho các mẫu số ở tệp sau.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Bình phương không âm",
+          "lineRange": [
+            17,
+            28
+          ],
+          "explanation": "`rat_mul_self_nonneg` chứng minh `0 ≤ x * x` bằng cách chia trường hợp `0 ≤ x` hoặc `0 ≤ -x` (dùng `grind` để biến đổi) rồi áp `Rat.mul_nonneg`. `rat_sq_nonneg` chuyển từ lũy thừa sang tích rồi gọi bổ đề trước. Cách làm tránh hoàn toàn khái niệm căn bậc hai hay thứ tự phức tạp, chỉ dựa trên tính đóng của `Rat`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Chia số không âm và dương",
+          "lineRange": [
+            30,
+            36
+          ],
+          "explanation": "Hai định lý `rat_div_nonneg` và `rat_div_pos` mở `Rat.div_def`, đổi phép chia thành nhân với nghịch đảo rồi kết hợp `Rat.inv_pos` với `Rat.mul_nonneg`/`Rat.mul_pos`. Chúng cho phép chứng minh tính dương của biểu thức boost có mẫu số `1 − u²` ở `AdSCFT.lean`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Các bổ đề thứ tự và triệt tiêu",
+          "lineRange": [
+            38,
+            46
+          ],
+          "explanation": "Bốn bổ đề còn lại (`rat_add_pos`, `rat_sub_nonneg_of_le`, `rat_le_of_sub_nonneg`, `rat_nonneg_of_sq_zero`) đều được giải gọn bằng `grind`, cung cấp các phép biến đổi bất đẳng thức và suy luận `x*x = 0 → x = 0` cho phần chứng minh hình học. Dòng `end Neuralese` đóng namespace.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "lean/NeuraleseVerify/AdSCFT.lean": {
+      "overview": "Mô hình đại số chính của phần Lean: định nghĩa boost Lorentz hữu tỉ, dạng toàn phương hyperboloid Q và tích vô hướng Minkowski, rồi chứng minh bảo toàn Q/Mink; định nghĩa ma trận Givens 2×2 và chứng minh trực giao, bảo toàn chuẩn, tái tạo chính xác, cùng tỉ lệ nén MERA 64/4 = 16. Đây là phần kỹ thuật của bước tour số 11, phản chiếu lõi của hai module Rust.",
+      "sections": [
+        {
+          "title": "Import, docstring và namespace",
+          "lineRange": [
+            1,
+            18
+          ],
+          "explanation": "Tệp import `NeuraleseVerify.Basic`, mở namespace `Neuralese.AdSCFT` và có docstring mô tả bốn nội dung chính: bất biến dạng toàn phương hyperboloid `Q(t,x,y) = t² − x² − y²` dưới boost Lorentz hữu tỉ, bảo toàn tích Minkowski, tính trực giao của Givens và tỉ lệ nén MERA `64 → 4 = 16`. Docstring ghi rõ đây là phần lõi đại số chính xác của `hyperbolic_ryu_takayanagi.rs` và `mera_holography.rs`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Boost Lorentz, Q và Mink",
+          "lineRange": [
+            20,
+            31
+          ],
+          "explanation": "`boost u t x y` cài đặt phép biến đổi `(t,x,y) ↦ (t',x',y)` với `u = tanh(χ/2)`, dùng mẫu số `1 − u²` chung cho hai tọa độ đầu và giữ nguyên `y`. `Q` định nghĩa dạng toàn phương hyperboloid còn `Mink` định nghĩa tích song tuyến tính `t₁t₂ − x₁x₂ − y₁y₂`. Việc tham số hóa bằng `u` hữu tỉ thay vì `χ` giúp mọi hệ số vẫn là `Rat`, không cần hàm lượng giác.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Bảo toàn Q và tích Minkowski",
+          "lineRange": [
+            33,
+            47
+          ],
+          "explanation": "`boost_preserves_Q` và `boost_preserves_Mink` đều cần giả thiết `hu : 1 − u² ≠ 0`, mở định nghĩa bằng `simp only [boost, Q/Mink]` rồi để `grind` khai triển và rút gọn đa thức hữu tỉ. Ý nghĩa vật lý là khoảng cách hyperbolic bất biến dưới đẳng cự. `boost_identity_zero` là ví dụ kiểm tra cụ thể `boost 0 3 1 2 = (3,1,2)`, chứng minh bằng `decide +kernel`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Kiểu G2 và phép toán ma trận",
+          "lineRange": [
+            49,
+            70
+          ],
+          "explanation": "`structure G2` lưu bốn hệ số hữu tỉ `g00..g11` kèm `deriving DecidableEq, Repr`. `givens c s` tạo ma trận xoay `[[c,-s],[s,c]]`; `gmul` nhân hai ma trận 2×2; `gtrans` chuyển vị; `gid` là ma trận đơn vị. `g2_ext` cho phép chứng minh hai ma trận bằng nhau bằng cách so từng trường — đây là công cụ để các định lý sau kết thúc chứng minh gọn gàng.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Trực giao và bảo toàn chuẩn",
+          "lineRange": [
+            72,
+            80
+          ],
+          "explanation": "Với giả thiết `c² + s² = 1`, `givens_orthogonal` chứng minh `GᵀG = I` bằng `g2_ext` rồi `simp` và `grind` trên bốn trường. `givens_preserves_norm` chứng minh trực tiếp đẳng thức `(cx − sy)² + (sx + cy)² = x² + y²`. Hai định lý này là nền tảng đại số cho việc MERA là phép biến đổi đơn nhất/trực giao bảo toàn chuẩn.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Tái tạo chính xác nghịch đảo",
+          "lineRange": [
+            82,
+            91
+          ],
+          "explanation": "`givens_reconstructs` đặt `x' = g00·x + g01·y`, `y' = g10·x + g11·y` rồi áp chuyển vị `Gᵀ` lên `(x', y')`, chứng minh kết quả trả lại đúng `(x, y)`. Đây là biểu diễn hình thức của việc MERA tái dựng biên không sai số khi giữ đủ các hệ số. Chứng minh dùng `simp [givens, gtrans]`, tách hai mục tiêu bằng `constructor` và `grind`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Tỉ lệ nén MERA và kết thúc",
+          "lineRange": [
+            93,
+            100
+          ],
+          "explanation": "`mera_compression_ratio` chứng minh `64 / 4 = 16` còn `mera_two_levels` mô tả hai tầng co `64 → 16 → 4` (mỗi bậc hệ số 4), cả hai bằng `decide +kernel`. Chú ý comment gọi 16× là 'KV-cache compression', trong khi tài liệu khác của repo nhấn mạnh đây chỉ là tỉ lệ hình dạng bulk-IR và nén lưu trữ thực tế là 1.0× — một điểm cần đọc kèm ngữ cảnh phạm vi claim. Dòng `end Neuralese.AdSCFT` đóng namespace.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "lean/lakefile.toml": {
+      "overview": "Manifest Lake của gói Lean trong thư mục `lean/`: khai báo tên gói, phiên bản, target mặc định và thư viện `NeuraleseVerify`. Tệp tương đương `Cargo.toml` của Rust, thuộc bước tour số 11.",
+      "sections": [
+        {
+          "title": "Khai báo gói và thư viện",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "Năm dòng TOML đặt `name = \"neuralese-lean-ads_cft_neuralese\"`, `version = \"1.0.0\"`, `defaultTargets = [\"NeuraleseVerify\"]` và khai báo một `[[lean_lib]]` tên `NeuraleseVerify`. Tên thư viện khớp với tệp gốc `NeuraleseVerify.lean`, nên `lake build` sẽ biên dịch module đó cùng các module con được import. Cấu hình tối giản này không kéo theo dependency ngoài nào, giữ đúng tinh thần zero-dependency của dự án.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "paper/main_ads_cft_neuralese.tex": {
+      "overview": "Bài báo LaTeX mô tả động cơ và kết quả của AdS-CFT-Neuralese v1.0.0: đẳng cự PSU(1,1), Ryu–Takayanagi/Calabrese–Cardy, strong subadditivity và MERA Givens + Haar, kèm hình telemetry và bảng số liệu kiểm chứng. Đây là tài liệu chính trong bước tour số 12, đặt cạnh bộ metadata trích dẫn.",
+      "sections": [
+        {
+          "title": "Preamble, gói và tiêu đề",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "Preamble nạp các gói geometry, amsmath/amssymb/amsthm, booktabs, graphicx và hyperref, rồi khai báo môi trường `theorem`. Tiêu đề, tác giả (Song Nguyet Research Collective, release v1.0.0) và ngày December 2026 được đặt ở đây. Đây là phần boilerplate LaTeX tiêu chuẩn để build PDF bằng Tectonic trong CI.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Abstract: động cơ và các claim",
+          "lineRange": [
+            14,
+            19
+          ],
+          "explanation": "Abstract mở đầu bằng phê phán KV-cache phẳng kiểu Transformer và giới thiệu động cơ duy nhất cho Rust zero-dependency + wasm32 SIMD128. Các con số claim được nêu rõ: bất biến đẳng cự PSU(1,1) < 10⁻¹³, khớp Ryu–Takayanagi với Calabrese–Cardy, strong subadditivity, MERA trực giao < 10⁻¹⁴, tỉ lệ hình dạng bulk-IR 16× (64 → 4) giữ 60 hệ số chi tiết, lưu trữ 1.0× và tái tạo chính xác < 10⁻¹³. Abstract cũng tự nói rõ đây là phân tách khả nghịch chứ không phải bộ nén KV-cache mất mát.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Section hình học AdS₃/CFT₂",
+          "lineRange": [
+            21,
+            22
+          ],
+          "explanation": "Mục này trình bày đĩa Poincaré với metric `ds² = 4|dz|²/(1−|z|²)²`, đường trắc địa bất biến dưới Möbius `T(z) = e^{iφ}(z−a)/(1−āz)`, và nguyên lý Ryu–Takayanagi nối entropy rối với diện tích/độ dài cực tiểu trong bulk. Nó nêu liên hệ với scale logarit Calabrese–Cardy và strong subadditivity hình học mà không đi vào chi tiết thuật toán của mã.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Section mạng tensor MERA",
+          "lineRange": [
+            24,
+            25
+          ],
+          "explanation": "Mục ngắn mô tả việc co 64 token biên qua 4 lớp xen kẽ Givens trực giao `G(θₗ) ∈ SO(2)` và Haar isometry thành 4 mode IR (tỉ lệ hình dạng 16×). Điểm nhấn là tính khả nghịch đơn nhất đòi hỏi giữ đủ 60 hệ số chi tiết, tổng cộng 64 hệ số và lưu trữ 1.0×.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Hình telemetry native",
+          "lineRange": [
+            27,
+            32
+          ],
+          "explanation": "Mục 'Verified Native Telemetry' chèn hình `../assets/adscft_telemetry.png` với caption mô tả telemetry Rust: geodesic Poincaré, chứng nhận strong subadditivity và tái dựng MERA 64 → 4. Hình này được sinh bởi script Python từ artifact JSON, nên nó minh họa trực quan cùng bộ số liệu trong bảng bên dưới. Đường dẫn tương đối cho thấy paper được build trong ngữ cảnh repo có thư mục `assets/`.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Bảng benchmark kiểm chứng",
+          "lineRange": [
+            34,
+            52
+          ],
+          "explanation": "Bảng booktabs tóm tắt năm tiêu chí và ngưỡng: đẳng cự PSU(1,1) < 10⁻¹³, lệch RT/Calabrese–Cardy < 10⁻³ tại ε = 10⁻⁴, biên SSA > 0.50, sai số isometry MERA < 10⁻¹⁴, tái tạo biên < 10⁻¹³ kèm chú thích 16× IR ratio và 1.0× storage. Caption nhấn mạnh '0 external Rust crates'. Lệnh `resizebox` giữ bảng vừa chiều rộng trang, và `\\end{document}` kết thúc tài liệu.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "CITATION.cff": {
+      "overview": "Metadata trích dẫn chuẩn Citation File Format (CFF 1.2.0) cho phần mềm: tiêu đề, phiên bản 1.0.0, ngày phát hành, giấy phép MIT, URL repo, tác giả, từ khóa và DOI Zenodo. Công cụ như GitHub và trình quản lý thư mục tự động đọc tệp này, thuộc bước tour số 12.",
+      "sections": [
+        {
+          "title": "Định danh và giấy phép",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Tệp mở bằng `cff-version: 1.2.0` và thông điệp mời trích dẫn, rồi khai báo tiêu đề đầy đủ, `version: 1.0.0`, `date-released: 2026-12-15`, `license: MIT` cùng `url` và `repository-code` đều trỏ về GitHub repo. Lưu ý tiêu đề ở đây dùng cụm 'MERA Holographic Compression' trong khi abstract bài báo và các tệp khác nhấn mạnh đây là phân tách khả nghịch 1.0×.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Tác giả và từ khóa",
+          "lineRange": [
+            9,
+            18
+          ],
+          "explanation": "Khối `authors` khai báo alias `song-nguyet` với tên hiển thị 'Song Nguyet Research Collective'. Sáu từ khóa `ads-cft`, `ryu-takayanagi`, `mera`, `hyperbolic-geometry`, `entanglement-entropy`, `neuralese` giúp định danh chủ đề và nhất quán với `.zenodo.json` và `codemeta.json`.",
+          "tourOrder": 12
+        },
+        {
+          "title": "DOI Zenodo",
+          "lineRange": [
+            19,
+            19
+          ],
+          "explanation": "Dòng cuối gán `doi: \"10.5281/zenodo.25467782\"`, cùng DOI mà trang explained.html liên kết tới. DOI là định danh công khai cho release v1.0.0 và là một trong các trường liên kết chặt cụm metadata với paper.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    ".zenodo.json": {
+      "overview": "Metadata nộp Zenodo cho bản release: tiêu đề, mô tả HTML kèm tuyên bố phạm vi claim, loại upload là software, phiên bản 1.0.0, giấy phép MIT, creator, từ khóa, liên kết tài liệu liên quan và ghi chú về trạng thái bằng chứng. Tệp thuộc cụm trích dẫn của bước tour số 12.",
+      "sections": [
+        {
+          "title": "Định danh phần mềm và mô tả",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Các trường đầu gồm `title`, `description` (HTML), `upload_type: software`, `publication_date: 2026-12-15`, `version: 1.0.0` và `license: MIT`. Đáng chú ý, mô tả tự nhận là 'Formal-model studio for layer IX on synthetic systems' và phủ định rõ đây không phải bằng chứng vật lý thực nghiệm hay neuralese — cùng kỷ luật claim như README và explained.html.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Creator và affiliation",
+          "lineRange": [
+            8,
+            13
+          ],
+          "explanation": "Khối `creators` khai báo tên 'Song Nguyệt' với affiliation 'Independent Post-Language AI Research'. Trường này định danh tác giả trên trang Zenodo, khác với tên tập thể trong `CITATION.cff` nhưng cùng một danh tính nghiên cứu.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Từ khóa",
+          "lineRange": [
+            14,
+            21
+          ],
+          "explanation": "Sáu từ khóa giống hệt `CITATION.cff`: ads-cft, ryu-takayanagi, mera, hyperbolic-geometry, entanglement-entropy, neuralese. Sự nhất quán từ khóa giúp các kho học thuật và công cụ giấy phép/trích dẫn gom đúng cùng một sản phẩm.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Liên kết liên quan và ghi chú claim",
+          "lineRange": [
+            22,
+            35
+          ],
+          "explanation": "`related_identifiers` trỏ tới `CLAIMS.md` (isDocumentedBy) và `ROADMAP.md` (isSupplementedBy) trong repo `song-nguyet.github.io`. Trường `notes` ghi rõ thuộc Neuralese Baseline 2026 (v5.0.0), trạng thái 'Formal-model studio, layer IX', hệ tổng hợp, không phải bằng chứng thực nghiệm, và 0 tái lập độc lập bên ngoài tính tới 2026-12-16. Đây là tuyên bố phạm vi mạnh nhất trong bộ metadata.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "codemeta.json": {
+      "overview": "Metadata CodeMeta 2.0 (JSON-LD) mô tả `ads-cft-neuralese` như một đối tượng `SoftwareSourceCode`: tên, phiên bản, mô tả, giấy phép MIT, repo, ngôn ngữ lập trình, tác giả, từ khóa, ngày phát hành và các liên kết liên quan. Tệp hoàn thiện cụm metadata trích dẫn của bước tour số 12.",
+      "sections": [
+        {
+          "title": "Context, định danh và repo",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Tệp mở bằng `@context` trỏ schema CodeMeta 2.0 và `@type: SoftwareSourceCode`, rồi khai báo tên, phiên bản 1.0.0, mô tả đầy đủ (lặp lại tuyên bố formal-model studio, không phải bằng chứng thực nghiệm), giấy phép MIT dạng URL SPDX và `codeRepository` GitHub. Cấu trúc JSON-LD cho phép máy tìm kiếm học thuật đọc tự động.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Ngôn ngữ lập trình",
+          "lineRange": [
+            9,
+            12
+          ],
+          "explanation": "Trường `programmingLanguage` liệt kê 'Rust' và 'WebAssembly'. Cách khai báo này phản ánh hai phần chính của sản phẩm: lõi Rust zero-dependency và kernel C biên dịch sang wasm32; ngôn ngữ C và HTML/JS của studio không được liệt kê trong đây.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Tác giả và tổ chức",
+          "lineRange": [
+            13,
+            22
+          ],
+          "explanation": "`author` là một đối tượng `Person` tên 'Song Nguyệt' với `affiliation` là `Organization` 'Independent Post-Language AI Research'. Cách lồng cấu trúc này tuân theo schema CodeMeta để phân biệt cá nhân và tổ chức liên kết.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Từ khóa, ngày và liên kết",
+          "lineRange": [
+            23,
+            36
+          ],
+          "explanation": "Phần cuối lặp lại sáu từ khóa chuẩn, đặt `datePublished: 2026-12-15` (khớp `CITATION.cff` và `.zenodo.json`), và `relatedLink` trỏ tới `CLAIMS.md` cùng `REPRO.md` trên trang chủ `song-nguyet.github.io`. Hai tệp này bổ trợ cho `related_identifiers` của Zenodo, tạo mạng liên kết nhất quán quanh tuyên bố phạm vi và khả năng tái lập.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    ".github/workflows/ci.yml": {
+      "overview": "Workflow GitHub Actions này là cổng kiểm chứng chất lượng cho ads-cft-neuralese: nó chạy bộ unit test Rust ở chế độ release, chạy CLI ở chế độ verify-all để kiểm tra telemetry xác định, rồi so sánh các artifact JSON sinh ra với phiên bản đã commit trong HEAD để phát hiện drift. Đây là bước tour số 13, khép lại vòng đời từ mã nguồn tới dữ liệu telemetry được công khai. Workflow thể hiện cam kết zero-dependency vì không hề chạy bước tải crate ngoài nào.",
+      "sections": [
+        {
+          "title": "Tên workflow và trigger",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Workflow tên **AdS-CFT-Neuralese CI** được kích hoạt khi push vào nhánh `main` và với mọi pull request. Cách bố trí này đảm bảo mọi thay đổi trước khi hợp nhất đều phải đi qua cùng một bộ kiểm chứng, đồng thời mỗi commit lên `main` cũng được xác nhận lại telemetry. Không có trigger thủ công hay theo lịch ở đây — đây là CI thuần cho mã nguồn.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Job verify-rust-core và toolchain ghim commit",
+          "lineRange": [
+            8,
+            13
+          ],
+          "explanation": "Job duy nhất `verify-rust-core` chạy trên `ubuntu-latest` và checkout mã nguồn bằng `actions/checkout` được ghim theo SHA commit cụ thể (kèm comment `# v4`) thay vì dùng tag có thể bị đổi. Tương tự, `dtolnay/rust-toolchain` cũng được ghim SHA với nhãn `# stable`. Việc ghim theo SHA là thực hành bảo mật supply-chain: kẻ tấn công không thể âm thầm trỏ tag sang mã độc.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Unit test release và CLI telemetry xác định",
+          "lineRange": [
+            14,
+            17
+          ],
+          "explanation": "Hai bước đầu tiên chạy `cargo test --release` để kiểm tra toàn bộ lõi Rust (Ryu–Takayanagi, MERA, claim scope) với cùng tối ưu hóa như bản phát hành, rồi chạy `cargo run --release -p adscft-cli -- verify-all ./artifacts` để sinh và kiểm chứng telemetry. Chạy ở `--release` quan trọng vì sai số dấu phẩy động có thể khác giữa profile debug và release; CI muốn xác nhận đúng cấu hình mà người dùng thực sự chạy.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Hàm làm sạch và so sánh telemetry",
+          "lineRange": [
+            18,
+            56
+          ],
+          "explanation": "Đoạn Python nhúng bắt đầu bằng danh sách `VOLATILE` gồm các trường thời gian (`runtime_ms`, `wall_clock_ms`, `generated_at`...) sẽ bị loại khỏi phép so sánh vì chúng thay đổi mỗi lần chạy. Hàm `clean` đệ quy loại các khóa này khỏi dict và list, còn `diffs` duyệt song song hai cấu trúc JSON và ghi lại mọi khác biệt kèm đường dẫn dạng `/khóa[i]`: số thực được so với dung sai `rel_tol=1e-4`, `abs_tol=1e-6`, còn bool được so bằng `is not` trước khi xét tới int/float để tránh nhầm `True` với `1`. Khác biệt về tập khóa hoặc độ dài list cũng được báo riêng.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Vòng lặp phát hiện drift và cổng thoát",
+          "lineRange": [
+            57,
+            76
+          ],
+          "explanation": "Vòng lặp quét mọi tệp `*.json` dưới `artifacts/`, lấy phiên bản đã commit bằng `git show HEAD:<path>` rồi so với bản sinh mới. Nếu tệp chưa được theo dõi trong git, script chỉ cảnh báo `WARN untracked artifact` rồi bỏ qua; nếu phát hiện khác biệt ngoài trường thời gian và dung sai số thực, script in tối đa 20 khác biệt mỗi tệp và thoát với mã lỗi 1. Đây chính là cơ chế bảo vệ telemetry đã công bố khỏi bị thay đổi âm thầm, bổ sung cho integration test `claim_scope.rs`.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    ".github/workflows/release_matrix_and_pdf.yml": {
+      "overview": "Workflow này đảm nhiệm phần phát hành của dự án: một job biên dịch paper LaTeX bằng Tectonic thành PDF và đóng gói kèm kernel WASM SIMD, còn job kia dùng ma trận build để tạo binary `adscft-cli` cho Linux x86_64, macOS ARM64 và Windows. Khi sự kiện là GitHub Release, các sản phẩm được đính kèm trực tiếp vào release bằng `gh release upload`. Trong tour số 13, workflow này nối tiếp `ci.yml` để khép kín vòng đời từ mã nguồn tới paper và bản phát hành đa nền tảng.",
+      "sections": [
+        {
+          "title": "Trigger, quyền và sự kiện phát hành",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "Workflow chạy khi push lên `main`, khi release được publish hoặc edit, và có thể kích hoạt thủ công qua `workflow_dispatch`. Khối `permissions` cấp `contents: write` — cần thiết để dùng `gh release upload` ghi tệp vào release — và không cấp thêm quyền nào khác, theo nguyên tắc đặc quyền tối thiểu. Chạy trên cả push lẫn release cho phép phát hiện lỗi build paper/binary sớm ngay từ nhánh chính.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Biên dịch paper bằng Tectonic",
+          "lineRange": [
+            13,
+            22
+          ],
+          "explanation": "Job `build-paper-pdf` cài Tectonic qua `wtfjoke/setup-tectonic` (cũng ghim SHA), rồi vào thư mục `paper/` chạy `tectonic -X compile main_ads_cft_neuralese.tex` và sao chép PDF kết quả ra tên phiên bản `AdS_CFT_Neuralese_Paper_v1.0.pdf` ở thư mục gốc. Tectonic tự tải các gói LaTeX cần thiết nên không phải cài TeX Live đầy đủ, giúp CI gọn và nhanh hơn.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Upload artifact và đính kèm vào Release",
+          "lineRange": [
+            23,
+            39
+          ],
+          "explanation": "Bước `upload-artifact` lưu PDF cùng `docs/adscft_kernels.wasm` thành artifact `adscft-paper-pdf` để có thể tải xuống từ trang chạy CI. Riêng bước đính kèm vào release được bảo vệ bằng điều kiện `if: github.event_name == 'release'` nên bỏ qua trên push thường; nó lấy tag từ `github.event.release.tag_name`, báo lỗi rõ ràng nếu tag rỗng, rồi upload bằng `gh release upload ... --clobber` với `GITHUB_TOKEN`. Cờ `--clobber` cho phép chạy lại khi release được edit mà không bị lỗi trùng tên tệp.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Ma trận build ba nền tảng",
+          "lineRange": [
+            41,
+            55
+          ],
+          "explanation": "Job `build-native-binaries` khai báo `strategy.matrix.include` với ba tổ hợp: `ubuntu-latest`/`x86_64-unknown-linux-gnu`/`adscft-cli-linux-x86_64`, `macos-latest`/`aarch64-apple-darwin`/`adscft-cli-macos-arm64`, và `windows-latest`/`x86_64-pc-windows-msvc`/`adscft-cli-windows-x86_64.exe`. `fail-fast: false` đảm bảo nếu một nền tảng lỗi thì hai nền tảng còn lại vẫn hoàn tất, giúp thấy đầy đủ tình trạng. `runs-on: ${{ matrix.os }}` biến mỗi mục ma trận thành một job riêng chạy song song.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Build, đóng gói và upload binary",
+          "lineRange": [
+            56,
+            85
+          ],
+          "explanation": "Mỗi job ma trận checkout mã nguồn, cài toolchain Rust stable kèm target tương ứng (`targets: ${{ matrix.target }}`), rồi build bằng `cargo build --release --target ...` — không cần bất kỳ crate ngoài nào. Bước copy dùng `shell: bash` để có cú pháp `[[ ... ]]` thống nhất trên cả Windows, phân biệt đuôi `.exe` khi là `windows-latest` và đổi tên tệp theo `matrix.asset`. Sau khi upload artifact `bin-<asset>`, binary được đính kèm vào release với cùng điều kiện `release` và cơ chế kiểm tra tag như job PDF.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "lean/lake-manifest.json": {
+      "overview": "Manifest của Lake ghi nhận phiên bản định dạng 1.3.0, thư mục gói rỗng và tên gói «neuralese-lean-ads_cft_neuralese» với toolchain cố định tắt.",
+      "sections": []
+    }
+  }
+}

@@ -1,3 +1,9 @@
 /target
 *.o
 *.part
+
+# Understand Anything scratch (knowledge graph artifacts are committed)
+.ua/intermediate/
+.ua/cache/
+.ua/tmp/
+.ua/.trash*/

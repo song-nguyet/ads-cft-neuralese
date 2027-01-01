@@ -1,0 +1,719 @@
+{
+  "version": "1.0.0",
+  "analysisPolicy": "raw-bytes-v3",
+  "gitCommitHash": "582b28b70ed77b73cd223b040182020e2db96309",
+  "generatedAt": "2027-01-01T03:15:38.904Z",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "d5cb6b574dcfafa8b8194298680e2de61c3ef84d3528fb638e309e603010ed2b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 77,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/release_matrix_and_pdf.yml": {
+      "filePath": ".github/workflows/release_matrix_and_pdf.yml",
+      "contentHash": "9a562031d9eda175f61760c5c9cdcdab327c15fa0d2a1d127acb5ae2cc28b346",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 86,
+      "hasStructuralAnalysis": false
+    },
+    ".zenodo.json": {
+      "filePath": ".zenodo.json",
+      "contentHash": "99180db007e0e894001e80f272c2c1192a6b5ca8d6d530e4a13acf9606b20534",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "CITATION.cff": {
+      "filePath": "CITATION.cff",
+      "contentHash": "c7a08f3d3265a16a6a98db60720311fab12bc1f9a0e9ad1bb3858c3c7e43a677",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "Cargo.toml": {
+      "filePath": "Cargo.toml",
+      "contentHash": "eef54101444a54cefedf2d891db59658a6a3a1e107099616e0dfb0f8186e1ec6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "c7367ac36d6124c062c1cd757483a9c8776eeb50a263d56f7f68eb285d8cb294",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "artifacts/adscft_telemetry.json": {
+      "filePath": "artifacts/adscft_telemetry.json",
+      "contentHash": "fe8ce22a9cd7daedd1174ffdbed3ec6b608b81bd3184ff9cc4d1904a2d132e52",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    },
+    "codemeta.json": {
+      "filePath": "codemeta.json",
+      "contentHash": "0cdbe19e336e52908934b233782f71244e470acc892fef56429f00e8fa4736e5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": false
+    },
+    "crates/adscft-cli/Cargo.toml": {
+      "filePath": "crates/adscft-cli/Cargo.toml",
+      "contentHash": "3e2c15bd28cc4c4a2a8b864a2b6b87079f4107efed7580d625a183814bb695f5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "crates/adscft-cli/src/main.rs": {
+      "filePath": "crates/adscft-cli/src/main.rs",
+      "contentHash": "994262a7e1f245e8135ee96763ec3041322318d7ee2de247c3e51b4d3e8ad048",
+      "functions": [
+        {
+          "name": "run_verification",
+          "owner": "",
+          "params": [
+            "out_dir"
+          ],
+          "returnType": "Result<(), String>",
+          "exported": false,
+          "lineCount": 36
+        },
+        {
+          "name": "main",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std",
+          "specifiers": [
+            "env"
+          ]
+        },
+        {
+          "source": "std",
+          "specifiers": [
+            "fs"
+          ]
+        },
+        {
+          "source": "std::path",
+          "specifiers": [
+            "PathBuf"
+          ]
+        },
+        {
+          "source": "std::time",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "adscft_core::hyperbolic_ryu_takayanagi",
+          "specifiers": [
+            "run_ryu_takayanagi_suite"
+          ]
+        },
+        {
+          "source": "adscft_core::mera_holography",
+          "specifiers": [
+            "run_mera_holographic_decomposition"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "crates/adscft-core/Cargo.toml": {
+      "filePath": "crates/adscft-core/Cargo.toml",
+      "contentHash": "2d79abdb6ab0785bd4538a3ff07a31c268506e0417a973fc1ff4a56435c6dd01",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs": {
+      "filePath": "crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
+      "contentHash": "b50d1927e51c44b56995741018068b9549cfb0699622492c304d2589af1d467a",
+      "functions": [
+        {
+          "name": "new",
+          "owner": "C2",
+          "params": [
+            "re",
+            "im"
+          ],
+          "returnType": "Self",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "add",
+          "owner": "C2",
+          "params": [
+            "o"
+          ],
+          "returnType": "Self",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "sub",
+          "owner": "C2",
+          "params": [
+            "o"
+          ],
+          "returnType": "Self",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "mul",
+          "owner": "C2",
+          "params": [
+            "o"
+          ],
+          "returnType": "Self",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "conj",
+          "owner": "C2",
+          "params": [],
+          "returnType": "Self",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "div",
+          "owner": "C2",
+          "params": [
+            "o"
+          ],
+          "returnType": "Self",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "abs_sq",
+          "owner": "C2",
+          "params": [],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "abs",
+          "owner": "C2",
+          "params": [],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "poincare_distance",
+          "owner": "",
+          "params": [
+            "u",
+            "v"
+          ],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "psu11_isometry",
+          "owner": "",
+          "params": [
+            "z",
+            "a",
+            "phi"
+          ],
+          "returnType": "C2",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "integrate_rt_geodesic_length",
+          "owner": "",
+          "params": [
+            "theta",
+            "eps",
+            "steps"
+          ],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "calabrese_cardy_entropy",
+          "owner": "",
+          "params": [
+            "c_central",
+            "theta",
+            "eps"
+          ],
+          "returnType": "f64",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "run_ryu_takayanagi_suite",
+          "owner": "",
+          "params": [],
+          "returnType": "RyuTakayanagiReport",
+          "exported": true,
+          "lineCount": 67
+        },
+        {
+          "name": "test_poincare_isometry_ryu_takayanagi_and_strong_subadditivity",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 15
+        }
+      ],
+      "classes": [
+        {
+          "name": "C2",
+          "methods": [
+            "new",
+            "add",
+            "sub",
+            "mul",
+            "conj",
+            "div",
+            "abs_sq",
+            "abs"
+          ],
+          "properties": [
+            "re",
+            "im"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "RyuTakayanagiReport",
+          "methods": [],
+          "properties": [
+            "central_charge_c",
+            "uv_cutoff_eps",
+            "psu11_isometry_max_error",
+            "rt_geodesic_vs_cft_max_error",
+            "s_interval_ab",
+            "s_interval_bc",
+            "s_interval_abc",
+            "s_interval_b",
+            "strong_subadditivity_margin",
+            "strong_subadditivity_satisfied",
+            "holographic_mutual_info_a_c"
+          ],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [
+        {
+          "source": "std::f64::consts",
+          "specifiers": [
+            "PI"
+          ]
+        },
+        {
+          "source": "",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "C2",
+        "new",
+        "add",
+        "sub",
+        "mul",
+        "conj",
+        "div",
+        "abs_sq",
+        "abs",
+        "poincare_distance",
+        "psu11_isometry",
+        "integrate_rt_geodesic_length",
+        "calabrese_cardy_entropy",
+        "RyuTakayanagiReport",
+        "run_ryu_takayanagi_suite"
+      ],
+      "totalLines": 209,
+      "hasStructuralAnalysis": true
+    },
+    "crates/adscft-core/src/lib.rs": {
+      "filePath": "crates/adscft-core/src/lib.rs",
+      "contentHash": "bbde3d4164a725371732e94882a96a8370a6f50aef2574518fac8243ee2d3609",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "crates/adscft-core/src/mera_holography.rs": {
+      "filePath": "crates/adscft-core/src/mera_holography.rs",
+      "contentHash": "561abd51c61a3876904e0d84cc9f7263df1972660a5a8ec8e6feaac27748d91a",
+      "functions": [
+        {
+          "name": "apply_givens_disentangler",
+          "owner": "",
+          "params": [
+            "state",
+            "theta",
+            "shift"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "apply_givens_adjoint",
+          "owner": "",
+          "params": [
+            "state",
+            "theta",
+            "shift"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "run_mera_holographic_decomposition",
+          "owner": "",
+          "params": [],
+          "returnType": "MeraReport",
+          "exported": true,
+          "lineCount": 91
+        },
+        {
+          "name": "run_mera_holographic_compression",
+          "owner": "",
+          "params": [],
+          "returnType": "MeraReport",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_mera_isometric_unitarity_and_exact_holographic_reconstruction",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [
+        {
+          "name": "MeraReport",
+          "methods": [],
+          "properties": [
+            "uv_boundary_sites",
+            "ir_bulk_sites",
+            "mera_depth_layers",
+            "max_isometry_unitarity_error",
+            "boundary_reconstruction_error",
+            "mera_bulk_ir_ratio_x",
+            "mera_detail_scalars_stored",
+            "mera_total_coefficients_stored",
+            "mera_storage_compression_x",
+            "causal_cone_bond_cuts_per_layer"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "MeraReport",
+        "run_mera_holographic_decomposition",
+        "run_mera_holographic_compression"
+      ],
+      "totalLines": 165,
+      "hasStructuralAnalysis": true
+    },
+    "crates/adscft-core/tests/claim_scope.rs": {
+      "filePath": "crates/adscft-core/tests/claim_scope.rs",
+      "contentHash": "2a822179f12dfa387622ef8bd4f16c814f07404cb43ed47031fe7adb949bb674",
+      "functions": [
+        {
+          "name": "telemetry_discloses_mera_storage_scope",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std",
+          "specifiers": [
+            "fs"
+          ]
+        },
+        {
+          "source": "std::path",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "docs/adscft_kernels.wasm": {
+      "filePath": "docs/adscft_kernels.wasm",
+      "contentHash": "d901fa8d9043a506452053ec480d73b3e34310d973b765975b00c5be25ee9a96",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "docs/explained.html": {
+      "filePath": "docs/explained.html",
+      "contentHash": "c6f417e7610f0a98fb47651c9aa59b23d04d48b31dafe741919cc1ce1b49641e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 188,
+      "hasStructuralAnalysis": false
+    },
+    "docs/index.html": {
+      "filePath": "docs/index.html",
+      "contentHash": "d50a3cf62241494fd91d494b4bc19f1589d4af1353c23a2ddebd4c5bdfb42109",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 94,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify.lean": {
+      "filePath": "lean/NeuraleseVerify.lean",
+      "contentHash": "1e88b8cec17fc58a849a30014e6dbf72598bdf6e7b05343afc2183765fdc7203",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify/AdSCFT.lean": {
+      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+      "contentHash": "e1c22abf344cd2fb0d1c47d696f8a4d91bc86923c8ee8536beed229420f864c0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify/Basic.lean": {
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "contentHash": "251509456e776a47470590d711d23d80d91ddafc0168cc429d2cb350f278ce41",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": false
+    },
+    "lean/README.md": {
+      "filePath": "lean/README.md",
+      "contentHash": "c13f5a05daaa4b3a26e681c7ea8b8a334bd8f3923874e08f7b10a38c3e43006d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "lean/lake-manifest.json": {
+      "filePath": "lean/lake-manifest.json",
+      "contentHash": "948282c4f180a8b581e2fc183e85221eacb72a4ffc2e529a4f1149bffe45afce",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "lean/lakefile.toml": {
+      "filePath": "lean/lakefile.toml",
+      "contentHash": "8894de437f5fcabe01603b072f1e21fe501b3a317b35dcf56fde3231425b029b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "paper/main_ads_cft_neuralese.tex": {
+      "filePath": "paper/main_ads_cft_neuralese.tex",
+      "contentHash": "91d05b25b2b1b9c720a18169aa9f4984efdd01d7bc29528dacb547a985e12e6e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/render_adscft_telemetry.py": {
+      "filePath": "scripts/render_adscft_telemetry.py",
+      "contentHash": "99bc05e59e0719ae874e8cb9d548dc0add8dcc9850067aa5b47543291d9a4b9a",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image",
+            "ImageDraw",
+            "ImageFont"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 77,
+      "hasStructuralAnalysis": true
+    },
+    "wasm/adscft_kernels.c": {
+      "filePath": "wasm/adscft_kernels.c",
+      "contentHash": "e16abf3da41162948214d75bc8044d44b5d9c3fed608be4415c464c57bbf2955",
+      "functions": [
+        {
+          "name": "fast_ln",
+          "owner": "",
+          "params": [
+            "x"
+          ],
+          "returnType": "double",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "fast_sqrt",
+          "owner": "",
+          "params": [
+            "x"
+          ],
+          "returnType": "double",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "wasm_poincare_dist",
+          "owner": "",
+          "params": [
+            "u_re",
+            "u_im",
+            "v_re",
+            "v_im"
+          ],
+          "returnType": "double",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "wasm_mera_haar_coarsen",
+          "owner": "",
+          "params": [
+            "uv",
+            "coarse",
+            "n_half"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "wasm_simd128.h",
+          "specifiers": [
+            "wasm_simd128.h"
+          ]
+        }
+      ],
+      "exports": [
+        "wasm_poincare_dist",
+        "wasm_mera_haar_coarsen"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    }
+  }
+}
