@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "analysisPolicy": "raw-bytes-v3",
-  "gitCommitHash": "582b28b70ed77b73cd223b040182020e2db96309",
-  "generatedAt": "2027-01-01T03:15:38.904Z",
+  "gitCommitHash": "65ae531c67e2cfddddb176f29832860947e1925a",
+  "generatedAt": "2027-01-01T03:38:31.768Z",
   "files": {
     ".github/workflows/ci.yml": {
       "filePath": ".github/workflows/ci.yml",
@@ -552,16 +552,6 @@
       "totalLines": 3,
       "hasStructuralAnalysis": false
     },
-    "lean/NeuraleseVerify/AdSCFT.lean": {
-      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
-      "contentHash": "e1c22abf344cd2fb0d1c47d696f8a4d91bc86923c8ee8536beed229420f864c0",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 101,
-      "hasStructuralAnalysis": false
-    },
     "lean/NeuraleseVerify/Basic.lean": {
       "filePath": "lean/NeuraleseVerify/Basic.lean",
       "contentHash": "251509456e776a47470590d711d23d80d91ddafc0168cc429d2cb350f278ce41",
@@ -574,27 +564,17 @@
     },
     "lean/README.md": {
       "filePath": "lean/README.md",
-      "contentHash": "c13f5a05daaa4b3a26e681c7ea8b8a334bd8f3923874e08f7b10a38c3e43006d",
+      "contentHash": "4b5602cf90344f3a8c22d000c8e7246b2bb11c9577c0a04a3c076bed96e1a849",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 30,
-      "hasStructuralAnalysis": false
-    },
-    "lean/lake-manifest.json": {
-      "filePath": "lean/lake-manifest.json",
-      "contentHash": "948282c4f180a8b581e2fc183e85221eacb72a4ffc2e529a4f1149bffe45afce",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 7,
+      "totalLines": 19,
       "hasStructuralAnalysis": false
     },
     "lean/lakefile.toml": {
       "filePath": "lean/lakefile.toml",
-      "contentHash": "8894de437f5fcabe01603b072f1e21fe501b3a317b35dcf56fde3231425b029b",
+      "contentHash": "9f8df40ffef4956a7aff2f008f8d3b0d4d296f63fd5ce089cae6b0278c4bd0d8",
       "functions": [],
       "classes": [],
       "imports": [],

@@ -740,74 +740,6 @@
         }
       ]
     },
-    "lean/NeuraleseVerify/AdSCFT.lean": {
-      "overview": "Mô hình đại số chính của phần Lean: định nghĩa boost Lorentz hữu tỉ, dạng toàn phương hyperboloid Q và tích vô hướng Minkowski, rồi chứng minh bảo toàn Q/Mink; định nghĩa ma trận Givens 2×2 và chứng minh trực giao, bảo toàn chuẩn, tái tạo chính xác, cùng tỉ lệ nén MERA 64/4 = 16. Đây là phần kỹ thuật của bước tour số 11, phản chiếu lõi của hai module Rust.",
-      "sections": [
-        {
-          "title": "Import, docstring và namespace",
-          "lineRange": [
-            1,
-            18
-          ],
-          "explanation": "Tệp import `NeuraleseVerify.Basic`, mở namespace `Neuralese.AdSCFT` và có docstring mô tả bốn nội dung chính: bất biến dạng toàn phương hyperboloid `Q(t,x,y) = t² − x² − y²` dưới boost Lorentz hữu tỉ, bảo toàn tích Minkowski, tính trực giao của Givens và tỉ lệ nén MERA `64 → 4 = 16`. Docstring ghi rõ đây là phần lõi đại số chính xác của `hyperbolic_ryu_takayanagi.rs` và `mera_holography.rs`.",
-          "tourOrder": 11
-        },
-        {
-          "title": "Boost Lorentz, Q và Mink",
-          "lineRange": [
-            20,
-            31
-          ],
-          "explanation": "`boost u t x y` cài đặt phép biến đổi `(t,x,y) ↦ (t',x',y)` với `u = tanh(χ/2)`, dùng mẫu số `1 − u²` chung cho hai tọa độ đầu và giữ nguyên `y`. `Q` định nghĩa dạng toàn phương hyperboloid còn `Mink` định nghĩa tích song tuyến tính `t₁t₂ − x₁x₂ − y₁y₂`. Việc tham số hóa bằng `u` hữu tỉ thay vì `χ` giúp mọi hệ số vẫn là `Rat`, không cần hàm lượng giác.",
-          "tourOrder": 11
-        },
-        {
-          "title": "Bảo toàn Q và tích Minkowski",
-          "lineRange": [
-            33,
-            47
-          ],
-          "explanation": "`boost_preserves_Q` và `boost_preserves_Mink` đều cần giả thiết `hu : 1 − u² ≠ 0`, mở định nghĩa bằng `simp only [boost, Q/Mink]` rồi để `grind` khai triển và rút gọn đa thức hữu tỉ. Ý nghĩa vật lý là khoảng cách hyperbolic bất biến dưới đẳng cự. `boost_identity_zero` là ví dụ kiểm tra cụ thể `boost 0 3 1 2 = (3,1,2)`, chứng minh bằng `decide +kernel`.",
-          "tourOrder": 11
-        },
-        {
-          "title": "Kiểu G2 và phép toán ma trận",
-          "lineRange": [
-            49,
-            70
-          ],
-          "explanation": "`structure G2` lưu bốn hệ số hữu tỉ `g00..g11` kèm `deriving DecidableEq, Repr`. `givens c s` tạo ma trận xoay `[[c,-s],[s,c]]`; `gmul` nhân hai ma trận 2×2; `gtrans` chuyển vị; `gid` là ma trận đơn vị. `g2_ext` cho phép chứng minh hai ma trận bằng nhau bằng cách so từng trường — đây là công cụ để các định lý sau kết thúc chứng minh gọn gàng.",
-          "tourOrder": 11
-        },
-        {
-          "title": "Trực giao và bảo toàn chuẩn",
-          "lineRange": [
-            72,
-            80
-          ],
-          "explanation": "Với giả thiết `c² + s² = 1`, `givens_orthogonal` chứng minh `GᵀG = I` bằng `g2_ext` rồi `simp` và `grind` trên bốn trường. `givens_preserves_norm` chứng minh trực tiếp đẳng thức `(cx − sy)² + (sx + cy)² = x² + y²`. Hai định lý này là nền tảng đại số cho việc MERA là phép biến đổi đơn nhất/trực giao bảo toàn chuẩn.",
-          "tourOrder": 11
-        },
-        {
-          "title": "Tái tạo chính xác nghịch đảo",
-          "lineRange": [
-            82,
-            91
-          ],
-          "explanation": "`givens_reconstructs` đặt `x' = g00·x + g01·y`, `y' = g10·x + g11·y` rồi áp chuyển vị `Gᵀ` lên `(x', y')`, chứng minh kết quả trả lại đúng `(x, y)`. Đây là biểu diễn hình thức của việc MERA tái dựng biên không sai số khi giữ đủ các hệ số. Chứng minh dùng `simp [givens, gtrans]`, tách hai mục tiêu bằng `constructor` và `grind`.",
-          "tourOrder": 11
-        },
-        {
-          "title": "Tỉ lệ nén MERA và kết thúc",
-          "lineRange": [
-            93,
-            100
-          ],
-          "explanation": "`mera_compression_ratio` chứng minh `64 / 4 = 16` còn `mera_two_levels` mô tả hai tầng co `64 → 16 → 4` (mỗi bậc hệ số 4), cả hai bằng `decide +kernel`. Chú ý comment gọi 16× là 'KV-cache compression', trong khi tài liệu khác của repo nhấn mạnh đây chỉ là tỉ lệ hình dạng bulk-IR và nén lưu trữ thực tế là 1.0× — một điểm cần đọc kèm ngữ cảnh phạm vi claim. Dòng `end Neuralese.AdSCFT` đóng namespace.",
-          "tourOrder": 11
-        }
-      ]
-    },
     "lean/lakefile.toml": {
       "overview": "Manifest Lake của gói Lean trong thư mục `lean/`: khai báo tên gói, phiên bản, target mặc định và thư viện `NeuraleseVerify`. Tệp tương đương `Cargo.toml` của Rust, thuộc bước tour số 11.",
       "sections": [
@@ -1094,10 +1026,6 @@
           "tourOrder": 13
         }
       ]
-    },
-    "lean/lake-manifest.json": {
-      "overview": "Manifest của Lake ghi nhận phiên bản định dạng 1.3.0, thư mục gói rỗng và tên gói «neuralese-lean-ads_cft_neuralese» với toolchain cố định tắt.",
-      "sections": []
     }
   }
 }

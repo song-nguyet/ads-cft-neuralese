@@ -2,8 +2,8 @@
   "version": "1.0.0",
   "analysis": {
     "version": 1,
-    "runId": "69e0e455-a279-470a-b389-f93efac0c673",
-    "status": "complete",
+    "runId": "ab808ff4-b2f1-4231-9228-5a7fc0063dc2",
+    "status": "partial",
     "expectedFiles": [
       ".github/workflows/ci.yml",
       ".github/workflows/release_matrix_and_pdf.yml",
@@ -27,7 +27,6 @@
       "lean/NeuraleseVerify/AdSCFT.lean",
       "lean/NeuraleseVerify/Basic.lean",
       "lean/README.md",
-      "lean/lake-manifest.json",
       "lean/lakefile.toml",
       "paper/main_ads_cft_neuralese.tex",
       "scripts/render_adscft_telemetry.py",
@@ -53,16 +52,104 @@
       "docs/explained.html",
       "docs/index.html",
       "lean/NeuraleseVerify.lean",
-      "lean/NeuraleseVerify/AdSCFT.lean",
       "lean/NeuraleseVerify/Basic.lean",
       "lean/README.md",
-      "lean/lake-manifest.json",
       "lean/lakefile.toml",
       "paper/main_ads_cft_neuralese.tex",
       "scripts/render_adscft_telemetry.py",
       "wasm/adscft_kernels.c"
     ],
-    "failures": []
+    "failures": [
+      {
+        "stage": "file-analysis",
+        "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+        "message": "Unresolved incremental symbol loss after symbol-retry 1/1: Lean source lacks deterministic scoped symbol evidence to confirm the previous 7 theorem nodes (boost_preserves_Q, boost_preserves_Mink, givens_orthogonal, givens_preserves_norm, givens_reconstructs, mera_compression_ratio, mera_two_levels). File omitted as pending."
+      }
+    ],
+    "recovery": [
+      {
+        "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+        "sourceCommit": "582b28b70ed77b73cd223b040182020e2db96309",
+        "dependentFiles": [
+          "lean/NeuraleseVerify.lean",
+          "lean/README.md",
+          "lean/lakefile.toml"
+        ],
+        "nodes": [
+          {
+            "id": "function:lean/NeuraleseVerify/AdSCFT.lean:boost_preserves_Q",
+            "type": "function",
+            "name": "boost_preserves_Q",
+            "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+            "lineRange": [
+              33,
+              37
+            ]
+          },
+          {
+            "id": "function:lean/NeuraleseVerify/AdSCFT.lean:boost_preserves_Mink",
+            "type": "function",
+            "name": "boost_preserves_Mink",
+            "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+            "lineRange": [
+              39,
+              44
+            ]
+          },
+          {
+            "id": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_orthogonal",
+            "type": "function",
+            "name": "givens_orthogonal",
+            "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+            "lineRange": [
+              73,
+              75
+            ]
+          },
+          {
+            "id": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_preserves_norm",
+            "type": "function",
+            "name": "givens_preserves_norm",
+            "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+            "lineRange": [
+              78,
+              80
+            ]
+          },
+          {
+            "id": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_reconstructs",
+            "type": "function",
+            "name": "givens_reconstructs",
+            "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+            "lineRange": [
+              84,
+              91
+            ]
+          },
+          {
+            "id": "function:lean/NeuraleseVerify/AdSCFT.lean:mera_compression_ratio",
+            "type": "function",
+            "name": "mera_compression_ratio",
+            "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+            "lineRange": [
+              95,
+              95
+            ]
+          },
+          {
+            "id": "function:lean/NeuraleseVerify/AdSCFT.lean:mera_two_levels",
+            "type": "function",
+            "name": "mera_two_levels",
+            "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
+            "lineRange": [
+              98,
+              98
+            ]
+          }
+        ],
+        "edges": []
+      }
+    ]
   },
   "project": {
     "name": "ads-cft-neuralese",
@@ -84,8 +171,8 @@
       "GitHub Actions"
     ],
     "description": "Dự án mô hình hóa AdS₃/CFT₂ bằng Rust không phụ thuộc crate ngoài, hiện thực hóa bulk hyperbolic Poincaré, công thức Ryu–Takayanagi cho entanglement entropy và mạng tensor MERA, kèm CLI kiểm chứng telemetry, kernel WASM SIMD128, chứng minh hình thức bằng Lean và paper LaTeX.",
-    "analyzedAt": "2027-01-01T03:15:39.101Z",
-    "gitCommitHash": "582b28b70ed77b73cd223b040182020e2db96309"
+    "analyzedAt": "2027-01-01T03:38:30.605Z",
+    "gitCommitHash": "65ae531c67e2cfddddb176f29832860947e1925a"
   },
   "nodes": [
     {
@@ -595,49 +682,6 @@
       "complexity": "simple"
     },
     {
-      "id": "document:lean/README.md",
-      "type": "document",
-      "name": "README.md",
-      "filePath": "lean/README.md",
-      "summary": "Tài liệu hướng dẫn thư mục chứng minh Lean 4 của dự án: liệt kê các tệp mô hình AdSCFT.lean và Basic.lean, cách build bằng lake, các định lý chính và phạm vi giới hạn của mô hình đại số.",
-      "tags": [
-        "tài-liệu",
-        "lean-4",
-        "chứng-minh-hình-thức",
-        "hướng-dẫn"
-      ],
-      "complexity": "simple",
-      "languageNotes": "README mô tả mô hình Lean 4 chỉ dùng kernel, dùng decide +kernel cho số học hữu hạn và không có sorry hay axiom tùy chỉnh."
-    },
-    {
-      "id": "config:lean/lake-manifest.json",
-      "type": "config",
-      "name": "lake-manifest.json",
-      "filePath": "lean/lake-manifest.json",
-      "summary": "Manifest của Lake ghi nhận phiên bản định dạng 1.3.0, thư mục gói rỗng và tên gói «neuralese-lean-ads_cft_neuralese» với toolchain cố định tắt.",
-      "tags": [
-        "cấu-hình",
-        "lake",
-        "lean-4",
-        "manifest"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "config:lean/lakefile.toml",
-      "type": "config",
-      "name": "lakefile.toml",
-      "filePath": "lean/lakefile.toml",
-      "summary": "Cấu hình dự án Lake khai báo gói neuralese-lean-ads_cft_neuralese phiên bản 1.0.0, target mặc định là thư viện Lean NeuraleseVerify.",
-      "tags": [
-        "cấu-hình",
-        "lake",
-        "build-system",
-        "lean-4"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "file:CITATION.cff",
       "type": "file",
       "name": "CITATION.cff",
@@ -848,22 +892,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "type": "file",
-      "name": "AdSCFT.lean",
-      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
-      "summary": "Lõi chứng minh hình thức bằng Lean 4 cho AdS/CFT: định nghĩa boost Lorentz hữu tỉ u = tanh(χ/2), dạng toàn phương hyperboloid Q(t,x,y) = t² − x² − y², dạng song tuyến Minkowski, cấu trúc ma trận Givens 2×2 và chứng minh bảo toàn Q/Mink, tính trực giao GᵀG = I, bảo toàn chuẩn, tái tạo chính xác biên, cùng tỉ lệ nén MERA 64/4 = 16.",
-      "tags": [
-        "formal-proof",
-        "lean4",
-        "hyperbolic-isometry",
-        "givens-orthogonal",
-        "mera-reconstruction"
-      ],
-      "complexity": "complex",
-      "languageNotes": "Dùng Rat thay vì Mathlib: mọi bước là Số hữu tỉ chính xác, chiến thuật chủ yếu là grind và decide +kernel nên kiểm chứng được bởi kernel Lean mà không cần thư viện ngoài."
-    },
-    {
       "id": "file:lean/NeuraleseVerify/Basic.lean",
       "type": "file",
       "name": "Basic.lean",
@@ -1071,128 +1099,30 @@
       "complexity": "simple"
     },
     {
-      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:boost_preserves_Q",
-      "type": "function",
-      "name": "boost_preserves_Q",
-      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
-      "lineRange": [
-        33,
-        37
-      ],
-      "summary": "Chứng minh boost Lorentz hữu tỉ giữ nguyên dạng toàn phương hyperboloid Q(t,x,y) = t² − x² − y² khi 1 − u² ≠ 0 — nội dung đại số của kiểm tra đẳng cự PSU(1,1).",
+      "id": "document:lean/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "lean/README.md",
+      "summary": "Tài liệu ngắn hướng dẫn xây dựng và phạm vi của mô hình Lean 4 kernel-only (bộ 182 định lý) xác minh lõi đại số của dự án, liệt kê lệnh `lake build`, các axiom được phép và tên các định lý chính.",
       "tags": [
-        "lean-theorem",
-        "lorentz-boost",
-        "isometry",
-        "hyperboloid"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:boost_preserves_Mink",
-      "type": "function",
-      "name": "boost_preserves_Mink",
-      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
-      "lineRange": [
-        39,
-        44
-      ],
-      "summary": "Chứng minh boost bảo toàn dạng song tuyến Minkowski ⟨p,q⟩ = t₁t₂ − x₁x₂ − y₁y₂, kéo theo khoảng cách hyperbolic bất biến dưới đẳng cự.",
-      "tags": [
-        "lean-theorem",
-        "minkowski-form",
-        "isometry",
-        "invariance"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_orthogonal",
-      "type": "function",
-      "name": "givens_orthogonal",
-      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
-      "lineRange": [
-        73,
-        75
-      ],
-      "summary": "Chứng minh ma trận Givens G(c,s) với c² + s² = 1 là trực giao: GᵀG = I, tức disentangler MERA là phép unita.",
-      "tags": [
-        "lean-theorem",
-        "givens-rotation",
-        "orthogonality",
-        "mera"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_preserves_norm",
-      "type": "function",
-      "name": "givens_preserves_norm",
-      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
-      "lineRange": [
-        78,
-        80
-      ],
-      "summary": "Chứng minh phép xoay Givens bảo toàn chuẩn Euclidean: (cx − sy)² + (sx + cy)² = x² + y².",
-      "tags": [
-        "lean-theorem",
-        "givens-rotation",
-        "norm-preservation",
-        "mera"
+        "documentation",
+        "lean4",
+        "verification",
+        "build-instructions"
       ],
       "complexity": "simple"
     },
     {
-      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_reconstructs",
-      "type": "function",
-      "name": "givens_reconstructs",
-      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
-      "lineRange": [
-        84,
-        91
-      ],
-      "summary": "Chứng minh ma trận chuyển vị của Givens là nghịch đảo chính xác, nên bước tái tạo biên của MERA có sai số bằng 0.",
+      "id": "config:lean/lakefile.toml",
+      "type": "config",
+      "name": "lakefile.toml",
+      "filePath": "lean/lakefile.toml",
+      "summary": "Cấu hình Lake cho dự án Lean `neuralese-lean-ads_cft_neuralese` phiên bản 1.1.0, khai báo thư viện `NeuraleseVerify` làm target mặc định khi chạy `lake build`.",
       "tags": [
-        "lean-theorem",
-        "mera",
-        "reconstruction",
-        "invertibility"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:mera_compression_ratio",
-      "type": "function",
-      "name": "mera_compression_ratio",
-      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
-      "lineRange": [
-        95,
-        95
-      ],
-      "summary": "Chứng minh tỉ lệ nén MERA 64 → 4 đúng bằng 16 (tỉ lệ hình dạng bulk/IR được telemetry công bố).",
-      "tags": [
-        "lean-theorem",
-        "mera",
-        "compression-ratio",
-        "arithmetic"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:lean/NeuraleseVerify/AdSCFT.lean:mera_two_levels",
-      "type": "function",
-      "name": "mera_two_levels",
-      "filePath": "lean/NeuraleseVerify/AdSCFT.lean",
-      "lineRange": [
-        98,
-        98
-      ],
-      "summary": "Chứng minh co dyadic hai mức 64 → 16 → 4 (hệ số 4 mỗi bậc) khớp với 4 tầng MERA.",
-      "tags": [
-        "lean-theorem",
-        "mera",
-        "dyadic-coarsening",
-        "arithmetic"
+        "configuration",
+        "lake",
+        "lean4",
+        "build-system"
       ],
       "complexity": "simple"
     }
@@ -1808,55 +1738,6 @@
       "weight": 0.5
     },
     {
-      "source": "document:lean/README.md",
-      "target": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:lean/README.md",
-      "target": "file:lean/NeuraleseVerify/Basic.lean",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:lean/README.md",
-      "target": "file:lean/NeuraleseVerify.lean",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "file:lean/NeuraleseVerify.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lakefile.toml",
-      "target": "file:lean/NeuraleseVerify/Basic.lean",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:lean/lake-manifest.json",
-      "target": "config:lean/lakefile.toml",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "file:crates/adscft-cli/src/main.rs",
       "target": "function:crates/adscft-cli/src/main.rs:run_verification",
       "type": "contains",
@@ -2009,34 +1890,6 @@
       "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
-    },
-    {
-      "source": "file:lean/NeuraleseVerify.lean",
-      "target": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "target": "file:lean/NeuraleseVerify/Basic.lean",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "target": "file:crates/adscft-core/src/hyperbolic_ryu_takayanagi.rs",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "target": "file:crates/adscft-core/src/mera_holography.rs",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "file:paper/main_ads_cft_neuralese.tex",
@@ -2193,60 +2046,25 @@
       "weight": 1
     },
     {
-      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:boost_preserves_Q",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:boost_preserves_Mink",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_orthogonal",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_preserves_norm",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:givens_reconstructs",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:mera_compression_ratio",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:lean/NeuraleseVerify/AdSCFT.lean",
-      "target": "function:lean/NeuraleseVerify/AdSCFT.lean:mera_two_levels",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
       "source": "function:lean/NeuraleseVerify/Basic.lean:rat_sq_nonneg",
       "target": "function:lean/NeuraleseVerify/Basic.lean:rat_mul_self_nonneg",
       "type": "calls",
       "direction": "forward",
       "weight": 0.8
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
     },
     {
       "source": "file:crates/adscft-core/src/lib.rs",
@@ -2304,11 +2122,9 @@
       "nodeIds": [
         "file:crates/adscft-core/tests/claim_scope.rs",
         "file:lean/NeuraleseVerify.lean",
-        "file:lean/NeuraleseVerify/AdSCFT.lean",
         "file:lean/NeuraleseVerify/Basic.lean",
         "document:lean/README.md",
-        "config:lean/lakefile.toml",
-        "config:lean/lake-manifest.json"
+        "config:lean/lakefile.toml"
       ]
     },
     {
@@ -2441,7 +2257,6 @@
         "document:lean/README.md",
         "file:lean/NeuraleseVerify.lean",
         "file:lean/NeuraleseVerify/Basic.lean",
-        "file:lean/NeuraleseVerify/AdSCFT.lean",
         "config:lean/lakefile.toml"
       ],
       "languageLesson": "Lean 4 là trợ lý chứng minh hình thức: định lý được viết như kiểu dữ liệu và chứng minh là thuật ngữ kiểm tra bởi kernel. Lake là hệ thống build của Lean, tương tự Cargo, với lakefile.toml khai báo gói và target thư viện."
