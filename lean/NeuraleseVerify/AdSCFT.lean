@@ -128,4 +128,17 @@ theorem givens_det_one (c s : Rat) (h : c^2 + s^2 = 1) :
     det2 (givens c s) = 1 := by
   simp [det2, givens]; grind
 
+theorem givens_preserves_inner (c s x1 y1 x2 y2 : Rat) (h : c^2 + s^2 = 1) :
+    (c*x1 - s*y1)*(c*x2 - s*y2) + (s*x1 + c*y1)*(s*x2 + c*y2) =
+      x1*x2 + y1*y2 := by
+  grind
+
+theorem givens_scale (c s t x y : Rat) :
+    (c*(t*x) - s*(t*y), s*(t*x) + c*(t*y)) =
+      (t*(c*x - s*y), t*(s*x + c*y)) := by
+  apply Prod.ext <;> grind
+
+theorem givens_identity : givens 1 0 = gid := by
+  apply g2_ext <;> simp [givens, gid]
+
 end Neuralese.AdSCFT
